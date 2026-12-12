@@ -1,6 +1,6 @@
 \documentclass{article}
 \usepackage{graphicx} % Required for inserting images
-\usepackage{amsmath}
+\usepackage{amsmath,mathtools,amsfonts}
 \title{Daje Sisyphus and daje Wu Gang}
 \date{}
 
@@ -19,7 +19,7 @@
 
 \section{Introduction}
 
-We will take problems from a series of books. In partciular, we will focus on:(i) \textit{The Green-Eyed Dragons and Other Mathematical Monsters}, by David Morin, (ii) \textit{Fifty Challenging Problems in Probability with Solutions}, by Frederick Mosteller, and (iii) \textit{The Green Book} by ..... These books will be referred in our index as GED, FC and GB respectively. God, I love a good sorting.
+We will take problems from a series of books. In partciular, we will focus on:(i) \textit{The Green-Eyed Dragons and Other Mathematical Monsters}, by David Morin, (ii) \textit{Fifty Challenging Problems in Probability with Solutions}, by Frederick Mosteller, and (iii) \textit{The Green Book} by Xinfen Zhou. These books will be referred in our index as GED, FC and GB respectively. God, I love a good sorting.
 
 \section{Problem 1 GED --- My name is better }
 
@@ -106,7 +106,7 @@ However, when two envelopes are placed in front of us by some tricky creature wi
 
 Here, was my frist confident fail. I went: \lq\lq Well, I have 4 aces and 52 cards in total, so I have 1/13 chances of getting an ace out and the waiting time is going to be 13 cards on average\rq\rq
 
-Yes, very good. EXPECT NO, IT IS DAMN WRONG!Why? Cause we are not extracting with replacement. Then it would be correct. Not here though mate. Every time I extract a card which is not an Ace, the probability that the next card is an Ace is no more $1/13$ but it grows. After the first non-Ace we now have $4/51$, after the second $4/50$ and so on. It is clear that $13$ is an higher bound. The real number will be lower.
+Yes, very good. EXPECT NO, IT IS DAMN WRONG! Why? Cause we are not extracting with replacement. Then it would be correct. Not here though mate. Every time I extract a card which is not an Ace, the probability that the next card is an Ace is no more $1/13$ but it grows. After the first non-Ace we now have $4/51$, after the second $4/50$ and so on. It is clear that $13$ is an higher bound. The real number will be lower.
 
 How to think of it? Classic trick, i.e., sticks and stars. Place the Aces randomly on a table in  a straight line. Where to the other cards go between them? Well, we have $5$ positions where to put them (before the first Ace, between the Aces, and after the last Ace) and $48$ cards. As such, each \lq\lq Ace voids\rq\rq is $48/5 \approx 9.6$. So we are going to have $9.6 + 1 \, \text{(the Ace)}$ cards between Aces and before the first Ace (including it). Look at that absolutely not AI-generated picture we have in Fig.~\ref{fig:aces}
 
@@ -119,6 +119,99 @@ How to think of it? Classic trick, i.e., sticks and stars. Place the Aces random
 
 \textit{Looking at the solution. Really explains it well! A bit over the top with the circle, but really good!}
 
+\section{Problem GB --- Meeting time}
+
+We have to busy businessmen that want to meet, maybe they are secret lovers! But also maybe not. Regardless, they will meet only if they manage to come within 5 minutes of each other at a specific train station with both of them being really dumb and showing up randomly and uniformly between $15:00$ and $16:00$. Go figure. 
+
+So, we can easily map the hour to a $[0,1]$ interval and then we are dealing with two random variables such that
+\begin{equation}
+    X \sim U(0,1)\,, \qquad Y \sim U(0,1)\, .
+\end{equation}
+Now, the condition is that given $X = x$ and $Y =y$ the two meet iff
+\begin{equation}
+    |y-x| \leq \frac{1}{12}\, .
+\end{equation}
+
+In this case, we can just look at probability as the \lq\lq area within the curves\rq\rq in the square $[0,1]\times[0,1]$ of $\mathbb{R}^2$. In this case, we just need to calculate the area between
+\begin{equation}
+    y > x + \frac{1}{12}\,, \qquad y< x-\frac{1}{12}\, .
+\end{equation}
+Turns out this gives
+\begin{equation}
+    P(\text{meeting)} = \frac{23}{144}\, .
+\end{equation}
+
+\textit{Looking at the solution now. Nothing to add, spot on.}
+
+\section{Problem GB --- Breaking up a fucking stick}
+
+We start with a stick and we want to beat up people with it by throwing it like a boomerang at them. Problem is, they got a tough head. And when we beat them the stick breaks up in various ways. Then, since we are definitely not autistic, we ask ourselves when does the stick (now broken into three pieces in total) make up a damn triangle. 
+
+Well, well, well. Let us see in various cases:
+
+\subsection{Two uniform breaking points}
+
+To wit, we have $X, Y\sim U(0,1)$ and break up the stick at position $X = x$ and $Y = y$. Now for the piece to form a triangle, neither has to be longer than $1/2$ (just geometry).
+
+So here, one could be tempted, just like above, to ask \lq\lq what is the area\rq\rq in the square $[0,1]\times[0,1]$ within the condition $|y -x| < 1/2$? Nope. It does not work. Why? 'Cause then we could have $x > 1/2$ for example. That is not enough.
+
+No, let us think a bit more. Without loss of generality we can consider $x  \leq y$. Then, the conditions for which we have a triangle become
+\begin{equation}
+    x \leq \frac{1}{2}\,, \qquad 1-y \leq \frac{1}{2}\,, \qquad y -x \leq \frac{1}{2}\,.
+\end{equation} 
+
+We can thus calculate the area within this triangle ($1/8$) and then double it (situation symmetric with respect to $x$, and $y$ being the smallest one. We thus obtain the classic
+
+\begin{equation}
+ P(\triangle) = \frac{1}{4}\, .
+\end{equation}
+
+\subsection{Break one, then again}
+
+Suppose now, we have our $X$ and $Y$. But now no. I decide to break only along the piece closer to the left-end of the stick. Then I break the right-hand piece again. What is \emph{now} the chance of making a triangle?
+
+Naively, we could go with $1/4$. Why would it matter the order in which I break them. I see your point oh old me. But you are a moron. Listen up. When we first break it for the one closest to the left-end we create a bit of a problem. \textbf{Indeed, now we now that the second breaking point is uniformly distributed between $X$ and $1$!}
+
+As such we are in this situationship with respect to the lengths of each piece:
+\begin{equation}
+    x\leq \frac{1}2\, , \qquad (1-x)u\leq\frac{1}{2}\, , \qquad (1-x)(1-u)\leq\frac{1}{2}\, ,
+\end{equation}
+where we are now considering $x = X \sim U(0,1)$ and $u = U \sim U(0,1)$. We therefore conclude that
+\begin{equation}
+    \frac{1-2x}{2(1-x)}\leq u \leq \frac{1}{2(1-x)} \, .
+\end{equation}
+I see no problems with this as long as $x \leq 1/2$, of course. Now, as long as the above expression is valid, the probability of $u$ of being in that segment of $[0,1]$, given a value of $x$ is 
+\begin{equation}
+    P(\text{good} \,\,u|x)= \frac{x}{1-x}\, ,
+\end{equation}
+i.e., the length of interval allowed. And therefore,
+\begin{equation}
+    P(\triangle|\text{new rule}) = \int_0^{1/2}\frac{x}{1-x}\text{d}x = - x - \log (1-x)\Big{|}^{1/2}_0 = \log 2 - \frac{1}{2} \approx 0.19\, .
+\end{equation}
+
+\subsection{Break once, then the largest one}
+
+This one can seem complicated. Because, OK how do I damn model breaking the largest piece of a broken stick I used to beat up some people? Hard job. 
+
+But then I can simply recall the work I already did. Memory is a wonderful thing.
+
+The point is that the situation did not change much from before. We break once, then break again. Simply we take now take the piece of length $X$ or of length $(1-X)$ based on which is longer. But, by simmetry this is just the same damn situation flipped. Just invert the stick for crying out loud. As such we can easily conclude that the probaility now is going to double, i.e., 
+
+\begin{equation}
+    P(\triangle|\text{large piece}) = 2\log2 - 1 \approx0.38 \, .
+\end{equation}
+Note that now the triangle configuration is more likely, since we break off the largest of the two piece.
+
+\subsection{Break once, then flip a coin and pick}
+
+Finally, consider choosing by coin-flip which of the two pieces of stick obtained we should go for. This is a \emph{random} choice, not one \emph{informed} by geometry. It is therefore completely equivalent to the second one of the stick-breaking techniques I had the clear pleasure of dealing with, since that one just rested on piece of information which is symmetric with respect to left-right changes.
+
+And, therefore
+\begin{equation}
+    P(\triangle|\text{coin flip}) = \log2 - \frac{1}{2}\approx0.19 \, .
+\end{equation}
+
+\textit{Now, looking at the solutions. I fucking nailed it. And expanded on it!}
 
 
 

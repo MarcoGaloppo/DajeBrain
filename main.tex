@@ -225,9 +225,9 @@ So, here is a classic case in which if I tried to solve by using combinations I 
         0 & \text{otherwise.}
     \end{cases}
 \end{equation}
-Now it is clear that what Valentina was asking was $\mathbb{E}[\sum _{i<j}X_{ij}]$. But, from the linearity of the mean we get
+Now it is clear that what Valentina was asking was $\mathbb{E}[\sum _{j = i +1}X_{ij}]$. But, from the linearity of the mean we get
 \begin{equation}
-    \mathbb{E}[\sum _{i<j}X_{ij}] = \sum_{i <j} \mathbb{E}[X_{ij}]\, .
+    \mathbb{E}[\sum _{j = i +1}X_{ij}] = \sum_{j = i +1} \mathbb{E}[X_{ij}]\, .
 \end{equation}
 Now, it is clear that for each random choice of the pair of seats we have 
 \begin{equation}\label{eq:cheeky}
@@ -235,11 +235,11 @@ Now, it is clear that for each random choice of the pair of seats we have
 \end{equation}
 And it follows that 
 \begin{equation}
-    \mathbb{E}[X_{ij}  =  P_{ij} \, .
+    \mathbb{E}[X_{ij}]  =  P_{ij} \, .
 \end{equation}
 Hence
 \begin{equation}
-    \mathbb{E}[\sum _{i<j}X_{ij}] = \sum_{i <j} \mathbb{E}[X_{ij}]\, = \sum_{i <j}P_{ij} \, .
+    \mathbb{E}[\sum _{j = i +1}X_{ij}] = \sum_{j = i +1} \mathbb{E}[X_{ij}]\, = \sum_{j = i +1}P_{ij} \, .
 \end{equation}
 Which gives for us a nice 
 \begin{equation}
@@ -286,7 +286,7 @@ A very Italian problem. I like it.
 
 So we have a ball with $N$ spaghetti (hoping here we are above 150 grams at least). For some reason --- unknown to an Italian --- we start taking the ends of the spaghetti and tie them together. We keep going in a feast of needs for loops until no ends are left. What is the expected number of loops? 
 
-Here we want to use again the linearity of expectations. But one has to look for a complete table of possibilities first. In this case, what is it? Well, the point is that the final number of loops is the sum of the number of loops obtained at each iteration of this nonsense. But, how many iterations do we have? We have $2N$ ends of spaghetti and each time I eliminate two. We have thus $2N$ passages. That is our table. 
+Here we want to use again the linearity of expectations. But one has to look for a complete table of possibilities first. In this case, what is it? Well, the point is that the final number of loops is the sum of the number of loops obtained at each iteration of this nonsense. But, how many iterations do we have? We have $2N$ ends of spaghetti and each time I eliminate two. We have thus $N$ passages. That is our table. 
 We thus number these passages and define the random variables for $i = 1, ... ,2N$
 \begin{equation}
     X_i = \begin{cases}
@@ -300,17 +300,17 @@ OK, following our usual attack strategy we need to nail down what is the probabi
 \end{equation}
 Note that if we had a single spaghetti then $P_i(\text{loop}) = 1$ as it should. And it does also so for each last tie to be done. Good. Therefore we have 
 \begin{equation}
-    \mathbb{E}[\text{loops}] = \sum_{k=1}^N \frac{1}{2(N-k)+1} = \sum_{n=0}^{N-1} \frac{1}{2m+1}\, .
+    \mathbb{E}[\text{loops}] = \sum_{k=1}^N \frac{1}{2(N-k)+1} = \sum_{m=0}^{N-1} \frac{1}{2m+1}\, .
 \end{equation}
 This is very similar to what we dealt with in the previous problem. But they are not the same thing. Indeed, this is the odd part of the sum of the previous problem. Now consider that for the even part 
 \begin{equation}
     \sum_{n=1}^{N} \frac{1}{2m} = \frac{1}{2}\sum_{n=1}^{N} \frac{1}{m} = \frac{1}{2}\log N +  \frac{\gamma}{2}\, .
 \end{equation}
-Great! We can subtract that one to the full one. But here one must be careful. Indeed, we cannot just consider the sum to $N$. This would give the right numbers. No we have to consider the sum to $2N$ of course!Thus 
+Great! We can subtract that one to the full one. But here one must be careful. Indeed, we cannot just consider the sum to $N$. This would give the wrong number. No we have to consider the sum to $2N$ of course!Thus 
 \begin{equation}
-    \mathbb{E}[\text{loops}]= \sum_{n=0}^{N-1} \frac{1}{2m+1} = \sum_{n=0}^{2N}\frac{1}{n} - \frac{1}{2}\sum_{k=0}^{N}\frac{1}{k} = \log 2N - \frac{1}{2}\log N + \frac{1}{2}\gamma\, .
+    \mathbb{E}[\text{loops}]= \sum_{n=0}^{N-1} \frac{1}{2m+1} = \sum_{n=1}^{2N}\frac{1}{n} - \frac{1}{2}\sum_{k=1}^{N}\frac{1}{k} = \log 2N - \frac{1}{2}\log N + \frac{1}{2}\gamma\, .
 \end{equation}
-The number of loops grows as $\sqrt{N}$. Very slowly!
+The number of loops grows as $\log \sqrt{N}$. Very slowly!
 
 \textit{Now, looking at the solutions. BOOM BABY!}
 
@@ -319,6 +319,6 @@ The number of loops grows as $\sqrt{N}$. Very slowly!
 
 So this is a problem which made me laugh. The problem reads: \lq\lq An hunter moves a mile south, and then a mile east. There he spots a bear, gets scared, and runs north another mile reaching his starting points. What color was the bear?\rq\rq 
 
-Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along to meridians...). Therefore, the bear was white!
+Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along to meridians...). In particular, we must be at the North Pole. From the South Pole you cannot walk south. Therefore, the bear was white!
 
 \end{document}

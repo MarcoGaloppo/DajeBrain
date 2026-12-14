@@ -213,6 +213,112 @@ And, therefore
 
 \textit{Now, looking at the solutions. I fucking nailed it. And expanded on it!}
 
+\section{Problem FC --- The Theater Row}
 
+So we are looking at a group of friend who went to theater
+together. Of course, they bought up an entire row and do not bother about where they sit. A cute, nerdy girl with a brilliant career stem looks at a friend and asks: \lq\lq if we did this random sitting a 1000, no a billion times. What would be the expected value of the number of pairs of women and men sitted next to each other?\rq\rq. Her friend, a good writer which does not dabble in maths looks at her, and says \lq\lq Valentina I love you, but for the love of god, let me just see the show\rq\rq. OK, fine. We will solve it here.
+
+So, here is a classic case in which if I tried to solve by using combinations I would probably die before coming up with a solution. Nope. The idea is different. Here, we can simply use \textbf{the linearity of expectations}. So let us look at the 15 seats and consider all possible contiguos pairs of sits. How many are there? Well we have exactly $14$ of these. Now we define the random variables
+\begin{equation}
+    X_{ij} = \begin{cases} 
+        1 & \text{if } (i,j) \text{ correspond to a man-woman or woman-man arrangement,} \\ 
+        0 & \text{otherwise.}
+    \end{cases}
+\end{equation}
+Now it is clear that what Valentina was asking was $\mathbb{E}[\sum _{i<j}X_{ij}]$. But, from the linearity of the mean we get
+\begin{equation}
+    \mathbb{E}[\sum _{i<j}X_{ij}] = \sum_{i <j} \mathbb{E}[X_{ij}]\, .
+\end{equation}
+Now, it is clear that for each random choice of the pair of seats we have 
+\begin{equation}\label{eq:cheeky}
+    P_{ij} = P((i,j) = (M,W)~ \text{or} ~(W,M)) = 2 \times \frac{8}{15}\times \frac{7}{14} = \frac{8}{15}\, .
+\end{equation}
+And it follows that 
+\begin{equation}
+    \mathbb{E}[X_{ij}  =  P_{ij} \, .
+\end{equation}
+Hence
+\begin{equation}
+    \mathbb{E}[\sum _{i<j}X_{ij}] = \sum_{i <j} \mathbb{E}[X_{ij}]\, = \sum_{i <j}P_{ij} \, .
+\end{equation}
+Which gives for us a nice 
+\begin{equation}
+    \mathbb{E}[\text{pairs in our case}] = \frac{8}{15}\times14 \approx 7.46\, .
+\end{equation}
+In these problems is always helpful to think of the extraction of elements (in these case of seats per person) to happen at the same time rather than sequentially. That one muddies things up. 
+
+\textit{Now, looking at the solutions. Correct!}
+
+\section{Problem FC --- Average Number of Matches}
+
+Here we have a similar problem as before. Let us consider the 5 envelopes to be sent to 5 addresses. We do this randomly. What is the expected value of letters that will go at the right place? 
+
+We use again the linearity of expectations. We number the letters (our choice!) and we define once more the random variables
+\begin{equation}
+    X_k = \begin{cases}
+        1 & ~\text{if k-letter goes right}\, ,\\
+        0 & ~\text{otherwise}\, ,
+    \end{cases}
+\end{equation}
+where $k = 1...5$ for us. Now what is the probability that one letter goes to the right address? It is clearly $1/5$. To convince your brain dear reader, think of doing this 1000 times and create a table of how many times the letter 1 goes to the right address. I mean, obviously this is going to be about 200 as you placed all of them at random. Following this we use again linearity of the expected value to obtain that 1 letter will be going where it should (on average).
+
+\textit{Now, looking at the solutions. Yup!}
+
+\section{Problem GED --- Standing in a line}
+
+We have N people standing in a line. Probably at the post. Now, we declare that one is said to be \lq\lq visible \rq\rq if it is taller than all of the people in front of them.
+
+What is the expected number of visible people? This is similar to what we discussed in the last two problems. 
+
+The k-th person is visible if it is taller of all the k-1 people in front. Since we assign all these k heights randomly the probability will be 1/k. Defining as before the binary variables we get then that 
+
+\begin{equation}
+    \mathbb{E}[\#~\text{visible people}] = \sum_{k =1 }^N \frac{1}{k} \approx \log N + \gamma\, ,
+\end{equation}
+with $\gamma = 0.577$. 
+
+\textit{Now, looking at the solutions. I am on fire!}
+
+\newpage
+\section{Problem GED --- Strands of spaghetti}
+
+A very Italian problem. I like it.
+
+So we have a ball with $N$ spaghetti (hoping here we are above 150 grams at least). For some reason --- unknown to an Italian --- we start taking the ends of the spaghetti and tie them together. We keep going in a feast of needs for loops until no ends are left. What is the expected number of loops? 
+
+Here we want to use again the linearity of expectations. But one has to look for a complete table of possibilities first. In this case, what is it? Well, the point is that the final number of loops is the sum of the number of loops obtained at each iteration of this nonsense. But, how many iterations do we have? We have $2N$ ends of spaghetti and each time I eliminate two. We have thus $2N$ passages. That is our table. 
+We thus number these passages and define the random variables for $i = 1, ... ,2N$
+\begin{equation}
+    X_i = \begin{cases}
+        1 & ~\text{made loop at i-th nonsense}\,, \\
+        0 & ~\text{otherwise}\, .
+    \end{cases}
+\end{equation}
+OK, following our usual attack strategy we need to nail down what is the probability of making a loop at theki-th iteration. Well at the k-th iteration we have $2(N-i+1)$ spaghetti ends left to choose between. We thus have $\binom{2(N-i+1)}{2}$ possible combinations we could pick. Only one for each spaghetto is correct. We thus multiply the inverse of the number of combinations by the number of spaghetti so that we have 
+\begin{equation}
+    P_k(\text{loop}) = \frac{1}{2(N-k)+1}\, .
+\end{equation}
+Note that if we had a single spaghetti then $P_i(\text{loop}) = 1$ as it should. And it does also so for each last tie to be done. Good. Therefore we have 
+\begin{equation}
+    \mathbb{E}[\text{loops}] = \sum_{k=1}^N \frac{1}{2(N-k)+1} = \sum_{n=0}^{N-1} \frac{1}{2m+1}\, .
+\end{equation}
+This is very similar to what we dealt with in the previous problem. But they are not the same thing. Indeed, this is the odd part of the sum of the previous problem. Now consider that for the even part 
+\begin{equation}
+    \sum_{n=1}^{N} \frac{1}{2m} = \frac{1}{2}\sum_{n=1}^{N} \frac{1}{m} = \frac{1}{2}\log N +  \frac{\gamma}{2}\, .
+\end{equation}
+Great! We can subtract that one to the full one. But here one must be careful. Indeed, we cannot just consider the sum to $N$. This would give the right numbers. No we have to consider the sum to $2N$ of course!Thus 
+\begin{equation}
+    \mathbb{E}[\text{loops}]= \sum_{n=0}^{N-1} \frac{1}{2m+1} = \sum_{n=0}^{2N}\frac{1}{n} - \frac{1}{2}\sum_{k=0}^{N}\frac{1}{k} = \log 2N - \frac{1}{2}\log N + \frac{1}{2}\gamma\, .
+\end{equation}
+The number of loops grows as $\sqrt{N}$. Very slowly!
+
+\textit{Now, looking at the solutions. BOOM BABY!}
+
+\newpage
+\section{Problem Quant.\ Port.\ Man. --- Damn Bears}
+
+So this is a problem which made me laugh. The problem reads: \lq\lq An hunter moves a mile south, and then a mile east. There he spots a bear, gets scared, and runs north another mile reaching his starting points. What color was the bear?\rq\rq 
+
+Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along to meridians...). Therefore, the bear was white!
 
 \end{document}

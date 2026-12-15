@@ -213,7 +213,7 @@ And, therefore
 
 \textit{Now, looking at the solutions. I fucking nailed it. And expanded on it!}
 
-\section{Problem FC --- The Theater Row}
+\section{Problem 15 FC --- The Theater Row}
 
 So we are looking at a group of friend who went to theater
 together. Of course, they bought up an entire row and do not bother about where they sit. A cute, nerdy girl with a brilliant career stem looks at a friend and asks: \lq\lq if we did this random sitting a 1000, no a billion times. What would be the expected value of the number of pairs of women and men sitted next to each other?\rq\rq. Her friend, a good writer which does not dabble in maths looks at her, and says \lq\lq Valentina I love you, but for the love of god, let me just see the show\rq\rq. OK, fine. We will solve it here.
@@ -249,7 +249,7 @@ In these problems is always helpful to think of the extraction of elements (in t
 
 \textit{Now, looking at the solutions. Correct!}
 
-\section{Problem FC --- Average Number of Matches}
+\section{Problem 45 FC --- Average Number of Matches}
 
 Here we have a similar problem as before. Let us consider the 5 envelopes to be sent to 5 addresses. We do this randomly. What is the expected value of letters that will go at the right place? 
 
@@ -264,7 +264,7 @@ where $k = 1...5$ for us. Now what is the probability that one letter goes to th
 
 \textit{Now, looking at the solutions. Yup!}
 
-\section{Problem GED --- Standing in a line}
+\section{Problem 32 GED --- Standing in a line}
 
 We have N people standing in a line. Probably at the post. Now, we declare that one is said to be \lq\lq visible \rq\rq if it is taller than all of the people in front of them.
 
@@ -280,7 +280,7 @@ with $\gamma = 0.577$.
 \textit{Now, looking at the solutions. I am on fire!}
 
 \newpage
-\section{Problem GED --- Strands of spaghetti}
+\section{Problem 34 GED --- Strands of spaghetti}
 
 A very Italian problem. I like it.
 
@@ -315,10 +315,74 @@ The number of loops grows as $\log \sqrt{N}$. Very slowly!
 \textit{Now, looking at the solutions. BOOM BABY!}
 
 \newpage
-\section{Problem Quant.\ Port.\ Man. --- Damn Bears}
+\section{Problem QPM --- Damn Bears}
 
 So this is a problem which made me laugh. The problem reads: \lq\lq An hunter moves a mile south, and then a mile east. There he spots a bear, gets scared, and runs north another mile reaching his starting points. What color was the bear?\rq\rq 
 
 Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along to meridians...). In particular, we must be at the North Pole. From the South Pole you cannot walk south. Therefore, the bear was white!
+
+\section{Problem 14 FC --- Collecting Coupons}
+
+A classic. One has to collect $N$ coupons, all different. What is the expected number of boxes one has to buy to get them all. This is kinda of a generalization of what we were discussing above. Not the spaghetti do not worry.
+
+The reasoning is as follows. The first time I buy a box I get a new coupon. $N-1$ left. The second time I buy a box I have $(N-1)/N$ probabilities of finding a new one, hence I will have to buy, on average, $N/(N-1)$ boxes. Once I am looking for the $k$-th coupon I will need $N/(N-k)$ take. So overall:
+\begin{equation}
+    E[n] = N\sum_{m=1}^N \frac{1}{N} \approx N\left[\log N + \gamma\right]\,.
+\end{equation}
+Hence for $N = 50$ we will need about $225$ boxes in total!
+
+\textit{Doing quite well! Socratic tutors for the win!}
+
+\section{Problem 35 FC --- The Cliff-Hanger}
+
+A mate is one step to the left to fall off from a cliff. Bad situation if you ask me. I would not want to be there at all. To the right he has literally infinity. They could wonder off into the unknown. This mate will move with probability $p = 2/3$ to the right, and with probability $q = 1/3$ to the left. What is the probability that he ever falls from the cliff starting at the 1 meter point right of the cliff? 
+
+Here is where one tries to work with a martingale. But which one. Since the walk is on a non-compact domain we cannot just use something like $M = X$. Here, the probabilities are also not equal, which for once helps. Let us write down in general the equation for the variable $f_k$ being the probability of ever falling whilst being at step $k$. We get 
+\begin{equation}
+    f_k = qf_{k-1} + pf_{k+1} \, .
+\end{equation}
+Now, if write $f_k = qf_k + p f_k $, we can re-arrange the equation as 
+\begin{equation}
+    f_{k+1} - f_k = \frac{q}{p}\left(f_{k} - f_{k-1}\right) \, .
+\end{equation}
+The drop in probability goes is proportional to the ratio between the probability of jumping left and right. In our case not that $q/p = 1/2$. Note then that $f_0 = 1$ and that we must have the sum of the drops to sum to it. Noting as $d$ the first drop from $f_0$ to $f_1$, we have 
+\begin{equation}
+    \sum_{n=0}^{\infty}\frac{d}{2^n} = 2d = 1 \longrightarrow d = 1/2\,.
+\end{equation}
+Hence we find $f_1 = 1/2$. But this suggests something more. We can indeed write then 
+\begin{equation}
+    f_k = 2^{-k} = \left(\frac{q}{p}\right)^k\, .
+\end{equation}
+Indeed this one is the martingale! In this cases we have $M = (q/p)^X$. Note that it is bounded over the whole domain. We could than write as its initial value is going to be the expected one at the end, 
+\begin{equation}
+    \frac{1}{2}=\left(\frac{q}{p}\right)^1 = f_1\left(\frac{q}{p}\right)^0 + f_\infty\left(\frac{q}{p}\right)^\infty = f_1 \, .
+\end{equation}
+Done deal!
+\textit{This was a hard one and took me some working through (as I had to re-derive which one was the right Martingale!). But we are doing alright.}
+
+\section{Problem 37 FC --- Bold Play vs. Cautious Play}
+
+One has $20£$ to their name. Since they did not follow personal finances courses, and they want $40£$ they decide that it is a swell idea to try their luck at the roulette. They like red, and they are going to play on it. Their only question is, should they (A) play all at once or (B) play $1£$ at the time hoping to get there? Note that the probability of winning a single toss is $18/38$ and that winning pays even (you double what you bet). 
+
+Before any calculation we note that the the odds are stacked against the gambler. Hence, clearly, plying them multiple times is going to be worse. But since we are quantitative people and we want numbers. Here we go. 
+
+For option A we get $P(\text{win}|A) = 18/38 \approx 0.47$. In the either case we can look at the wealth of the individual as a random variable that starts at $X = 20£$, goes up with probability $p= 18/38$ and down with probability $q= 20/38$. It also has two absorbing barriers at $0£$ and $40£$ respectively. We cna use again our martingale of the previous problem. We immediately find
+\begin{equation}
+    \left(\frac{10}{9}\right)^{20} = \left(\frac{10}{9}\right)^{40}\times P(\text{win}|B) + 1 -P(\text{win}|B) \, .
+\end{equation}
+Solving it gives $P(\text{win}|B) \approx 12\%$. Clearly worse.
+\textit{Nice one!}
+
+\section{Problem GB --- Drunk man}
+
+Same same, but different from the whimsically suicidal mate of the cliff. A drunk man is on a bridge 100 metres long, 17 metres from one end. Each step takes him one metre forwards or backwards, with probability 1/2 each. How many steps does he take, on average, before he reaches either end of the bridge?
+
+How do we approach this? But with a Martingale of course (and to be precise 2 of them)! And in this case, we are looking at its position first, so $M = X$. We thus have 
+$17 = P(X=100)\times100\,.$
+Namely $P(X = 100) = 17/100$. In general $P(X = k)= k/N$. Now we have that the expected number of steps is given by another martingale, i.e., $X^2 - n$, where $n$ is the number of steps! We have as we are working with a bounded domain 
+\begin{equation}
+    E[n] = k(N-k) = 83\times 17 = 1411.
+\end{equation}
+\textit{Nailed it again!}
 
 \end{document}

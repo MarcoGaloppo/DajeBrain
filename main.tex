@@ -1,6 +1,6 @@
 \documentclass{article}
 \usepackage{graphicx} % Required for inserting images
-\usepackage{amsmath,mathtools,amsfonts}
+\usepackage{amsmath,mathtools,amsfonts,tikz-cd,amssymb}
 \title{Daje Sisyphus and daje Wu Gang}
 \date{}
 
@@ -85,8 +85,8 @@ with $E_0$ being the expected flips starting from a \lq\lq null state\rq\rq. You
 
 Now, what would be the expected value if I got paid $2^{n-1}\$$. Eh, I do like that. A LOT. Why? Well because
 \begin{align*}
-    E[2^{n-1}] &= \sum_{i = 1}^{\infty}2^{n-1}P(n-1 \times \text{H, and then one T}) = \\
-    & = \sum_{i = 1}^{\infty}2^{n-1}\left(\frac{1}{2^n}\right) = \\& = \sum_{i = 1}^{\infty}\frac{1}{2} = +\infty \, .\\
+    E[2^{n-1}] &= \sum_{i = 1}^{\infty}2^{i-1}P(i-1 \times \text{H, and then one T}) = \\
+    & = \sum_{i = 1}^{\infty}2^{i-1}\left(\frac{1}{2^i}\right) = \\& = \sum_{i = 1}^{\infty}\frac{1}{2} = +\infty \, .\\
 \end{align*}
 Take that Elon. Does it make sense? No, it does not form a single player perspective. Because no player plays all of the paths. The point is that here the dynamic is non-ergodic! 
 
@@ -383,6 +383,94 @@ Namely $P(X = 100) = 17/100$. In general $P(X = k)= k/N$. Now we have that the e
 \begin{equation}
     E[n] = k(N-k) = 83\times 17 = 1411.
 \end{equation}
-\textit{Nailed it again!}
+\textit{Looking at the solutions? Nailed it again!}
+
+\section{Problem GB --- Passing Spaghetti}
+
+Here we have another very Italian problem. Not bad. The set up: $N$ people are sitting at round table and an gargantuan spaghettiera filled to the brink with spaghetti is gonna start being passed around from a random position with a $1/2$ probability at each pass to move left or right. Being one of the seated guests (and a hungry one at that) we dare ask: \lq\lq what is the probability that we are the last one to receive some nice spaghetti (con vongole if you were wondering)? And also, what is the average number of passes before everyone will have had some?\rq\rq
+
+This set up is related to our recent random walk/martingales problems. Indeed, it is just about the same but now the random walk happens on a compactified real line, i.e., a circle. 
+
+Let us then start with the first question. To solve this imagine the random walk proceeding for a while on the circle. Now, if we were to highlight the seats which already were blessed with the spaghettiera they would make a \emph{continuous} arch, with the spaghettiera being at one of its ends. Note that by symmetry of the random walk considered, the position of either ends with respect to a single realization must be completely random (and uniform) with respect to the whole circle. Therefore if we have $N$ seats we see that \emph{any} seats has the same probability of being the last on visited, namely $P(\text{last~visited}) = 1/(N-1)$ where the $N-1$ comes from the fact that the initial position is by definition not the last one visited. Note that if we had just two seats, then the probability of being the last one (given that we are not the first) comes out to be $1$, and $1/2$ if we have $3$ seats instead. As expected.
+
+Now, what is instead the average number of steps needed for the spaghettiera to go everywhere? Let us go back to the idea of the arch and the two hands. We can \emph{choose coordinates} (and hence imprint zero impact) such that the seat beyond one of the current ends is labeled as the $0$ seat and the one beyond the other end if the $k+1$-th seat, for a $k$ seats-long arch. Without loss of generality we can take of course the spaghettiera being at the the seat labeled $1$. We can then ask what is the average number of steps $n_k$ to reach either end. This is standard and is given by considering the two martingales $M = X$ and $M' = X^2 - m$, with $X$ being the labeled position and $m$ the number of steps taken. So we have, $p_{k+1}^{\text{first}} = 1/(k+1)$, and $n_k = k$. Therefore we have
+\begin{equation}
+    E[n] =  \sum_{k=1}^{N-1}n_k = \sum_{k=1}^{N-1} k = \frac{N(N-1)}{2} \, .
+\end{equation}
+To wit, the average number of steps needed grows quadratically in the number of steps. Note that for $N=1$ it gives $0$ as expected, whilst for $N =2$ it returns $1$ as it should.
+
+\textit{Looking at the solutions? Master of all worlds mate. I did alright, also checking the limit cases.}
+
+\section{Problem GB --- Coin triplets A}
+
+One slick person looks at us dead in the eyes, and asks a very profound questions: \lq\lq on average, how many tosses of a fair coin does it take until HHH appears? And until THH?\rq\rq
+
+To look at this let us build up a chain of states. In the first case the chain looks like
+\begin{equation}
+\begin{tikzcd}
+0 \arrow[r, bend left=40, "1/2"] \arrow[loop above, "1/2"]&
+H \arrow[l, bend left=40, "1/2"]
+\arrow[r, bend left=40, "1/2"] &
+HH \arrow[ll, bend left=70, "1/2"]
+\arrow[r, bend left=40, "1/2"] &
+HHH 
+\end{tikzcd}
+\end{equation}
+whilst in the second one 
+\begin{equation}
+\begin{tikzcd}
+0 \arrow[r, bend left=40, "1/2"]  \arrow[loop below, "1/2"]&
+T \arrow[loop above, "1/2"]
+  \arrow[r, "1/2"] &
+TH \arrow[l, bend left=40, "1/2"]
+    \arrow[r, bend left=40, "1/2"] &THH 
+\end{tikzcd}
+\end{equation}
+
+Given the transitions probabilities we can write down the expected number of tosses for each state. In the first case we get 
+\begin{align}
+    &E_\varnothing = 1  + \frac{1}{2}E_H + \frac{1}{2}E_\varnothing\,, \\
+    &E_H = 1 + \frac{1}{2}E_{HH} +  \frac{1}{2}E_\varnothing\, ,\\
+    & E_{HH} = 1 +\frac{1}{2}E_\varnothing\, .
+\end{align}
+For THH we instead get 
+\begin{align}
+    &E_\varnothing = 1  + \frac{1}{2}E_T + \frac{1}{2}E_\varnothing\,, \\
+    &E_T = 1 + \frac{1}{2}E_{TH} +  \frac{1}{2}E_T\, ,\\
+    & E_{TH} = 1 +\frac{1}{2}E_T\, .
+\end{align}
+Solving these equations for the expected number of tosses before the first toss is done, namely $E_\varnothing $ gives $14$ and $8$ tosses for HHH and THH, respectively. As expecte, we will have to wait more tosses for the HHH combination than for the THH one.
+
+\textit{Looking at the solutions? I got this one.}
+
+\section{Problem GB --- Poker Hands}
+
+Here we do a bit of geology. We make lists of stuff (jokes aside geology is quite cool!). S, essentially, the point is that we have been dealt a hand, and we are tasked with finding out how likely or not that hand is. In particular, what if we are dealt: 
+\begin{enumerate}
+    \item a full house, i.e., three cards of one rank and two of another, like K K K 7 7;
+    \item two pairs, namely, two of one rank, two of another, and a fifth card of a third rank, like K K 7 7 2;
+    \item three of a kind, that is, exactly three of one rank, plus two cards of two other, different ranks, like K K K 7 2;
+    \item four of a kind?
+\end{enumerate}
+This one gets solved by looking into choices and being careful in enumerating them, especially when some symmetry is present (this is crucial!). Note that the number hands are in total $C(52, 5)$. We then have as possible number of hands corresponding to the requests: 
+\begin{enumerate}
+    \item $13\times C(4,3) \times 12 \times C(4,2) = 3744$ for a full house, where we had to pick the rank of the three cards and their respective suites, and similarly for the two same rank cards;
+    \item $C(13,2)\times C(4,2)^2 \times 11 \times C(4,1) = 123552$ for two pairs, where we had to pick the two ranks of the pairs, their suites and the rank and suite of the stand-alone card;
+    \item $13\times C(4,3) \times C(12,2) \times C(4,1)^2 = 54912$ for three of a kind, where we had to pick the rank and suites of the three of a kind cards, then the ranks and suites of the two single cards;
+    \item $13\times 12 \times C(4,1) = 624$ for four of a kind, where we had to pick the rank of the four cards, and then the rank and suite of the single card.
+\end{enumerate}
+These give us the probabilities 
+\begin{align}
+&P(\text{FH})  \approx 0.14\%\,,\quad 
+P(\text{TP})  \approx 4.75\%\,, \quad
+P(\text{TK})  \approx 2.11\%\,,\quad
+P(\text{FK})  \approx 0.02\%\,.
+\end{align}
+\textit{Now looking at the solutions? I had to be careful with symmetries. I had a couple of stupid slips. But lesson learned!}
+
+
+
+
+
 
 \end{document}

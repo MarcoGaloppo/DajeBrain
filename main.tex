@@ -102,7 +102,7 @@ Take that Elon. Does it make sense? No, it does not from a single player perspec
 
 This is another relatively easy one in my opinion. It is essentially a randomization of the starting position. 
 
-When we pick up an envelope with value $X$ and another envelope is presented to us with value $X/2$ or $2X$ with equal probability, our returns under trading are $-X/2$ and $X$. As they have equal probability we have clearly a positive expected return of $\left(X - X/2\right)/2 = X/2$. Trade for the love of sweet money.
+When we pick up an envelope with value $X$ and another envelope is presented to us with value $X/2$ or $2X$ with equal probability, our returns under trading are $-X/2$ and $X$. As they have equal probability we have clearly a positive expected return of $\left(X - X/2\right)/2 = X/4$. Trade for the love of sweet money.
 
 However, when two envelopes are placed in front of us by some tricky creature with respective values $X$ and $2X$, and then we pick one up, look in it, and then decide to trade things change. We do not have information about our starting position! That too is a random variable. If I am holding $X$, trading gives me $+X$. If I am holding $2X$, trading gives me $-X$. The two are equally likely, so the expected return is zero. On average I have $3X/2$ in my hands both before and after the trade. And therefore, my good sir, I SHALL NOT TRADE. I like my stuff.
 
@@ -263,7 +263,7 @@ Hence
 \end{equation}
 Which gives for us a nice 
 \begin{equation}
-    \mathbb{E}[\text{pairs in our case}] = \frac{8}{15}\times14 \approx \fix{7.47}\, .
+    \mathbb{E}[\text{pairs in our case}] = \frac{8}{15}\times14 \approx 7.47\, .
 \end{equation}
 In general, for $m$ men and $w$ women, this is $2mw/(m+w)$.
 \begin{figure}[htb!]
@@ -329,7 +329,7 @@ We thus number these passages and define the random variables for $i = 1, ... ,N
         0 & ~\text{otherwise}\, .
     \end{cases}
 \end{equation}
-OK, following our usual attack strategy we need to nail down what is the probability of making a loop at the \fix{$k$}-th iteration. Well at the $k$-th iteration we have $2(N-k+1)$ spaghetti ends left to choose between. We thus have $\binom{2(N-k+1)}{2}$ possible combinations we could pick. Only one for each spaghetto is correct. We thus multiply the inverse of the number of combinations by the number of spaghetti so that we have 
+OK, following our usual attack strategy we need to nail down what is the probability of making a loop at the $k$-th iteration. Well at the $k$-th iteration we have $2(N-k+1)$ spaghetti ends left to choose between. We thus have $\binom{2(N-k+1)}{2}$ possible combinations we could pick. Only one for each spaghetto is correct. We thus multiply the inverse of the number of combinations by the number of spaghetti so that we have 
 \begin{equation}
     P_k(\text{loop}) = \frac{1}{2(N-k)+1}\, .
 \end{equation}

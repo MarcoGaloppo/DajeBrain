@@ -25,7 +25,7 @@ We will take problems from a series of books. In partciular, we will focus on:(i
 
 To approach the problem of being a snitch with respect to $100$ blue eyes white dragons I think it is better to reduce the scale first. 
 
-What if there was a single (possibly at this point insane) dragon and I told them \lq\lq Hey, at least one of you has blue eyes\rq\rq. They would be confused (since it is only one). And would also now that they have for sure blue eyes. And off to being a sparrow they go (whilst being pissy at me). 
+What if there was a single (possibly at this point insane) dragon and I told them \lq\lq Hey, at least one of you has blue eyes\rq\rq\,. They would be confused (since it is only one). And would also now that they have for sure blue eyes. And off to being a sparrow they go (whilst being pissy at me). 
 
 What if there are only two dragons now? I still snitch and say the same. Both dragons know that the other has blue eyes. Now. Dragon Peppe knows that dragon Francesca has blue eyes, and that dragon Francesca sees his eyes colour. Both are logical. Logically, if dragon Francesca did not see dragon Peppe as blue-eyed, she would know that she had blue eyes and would need to go and transform. And the other way around for dragon Peppe with respect to dragon Francesca. They do not talk about eye colour of course. But as midnight strikes and neither fulfills their sacred oath...SHOCK! They now both know that they must have blue eyes. And thus, the next day they both transform at midnight. Sad ending unlocked. 
 
@@ -40,7 +40,7 @@ We can then see how this patters clearly propagates forward up to 100. So we con
     \label{fig:blue_eyed}
 \end{figure}
 
-\textit{Now, looking at the solution. It is way easier to see that if one reasons by \lq\lq the dragon I am considering removes himself from having blue eyes, then we have that a $N$ case reduces for the reaming dragons to the $N-1$ case\rq\rq, and it is then easy to prove for induction how things go. Damn it. It was better than mine.}
+\textit{Now, looking at the solution. It is way easier to see that if one reasons by \lq\lq the dragon I am considering removes himself from having blue eyes, then we have that a $N$ case reduces for the reaming dragons to the $N-1$ case\rq\rq\,, and it is then easy to prove for induction how things go. Damn it. It was better than mine.}
 
 \section{Problem 2 GED --- Simpson's paradox}
 
@@ -81,7 +81,7 @@ So, supposing we get an amount in dollars equal to the (fair) coin flips for bef
     &E_{0} = 1 + \frac{1}{2}E_H \, ,\\
     &E_{H} = 1 + \frac{1}{2}E_H \, ,
 \end{align*}
-with $E_0$ being the expected flips starting from a \lq\lq null state\rq\rq. You can guess $E_H$. We see that $E_0 = 2$. As such we expect to get back 2\$ on average. Or you know. Since we are just flipping coins, one could argue just $1/p$ as waiting time...
+with $E_0$ being the expected flips starting from a \lq\lq null state\rq\rq\,. You can guess $E_H$. We see that $E_0 = 2$. As such we expect to get back 2\$ on average. Or you know. Since we are just flipping coins, one could argue just $1/p$ as waiting time...
 
 Now, what would be the expected value if I got paid $2^{n-1}\$$. Eh, I do like that. A LOT. Why? Well because
 \begin{align*}
@@ -104,11 +104,11 @@ However, when two envelopes are placed in front of us by some tricky creature wi
 
 \section{Problem 27 GED --- Waiting for an Ace}
 
-Here, was my frist confident fail. I went: \lq\lq Well, I have 4 aces and 52 cards in total, so I have 1/13 chances of getting an ace out and the waiting time is going to be 13 cards on average\rq\rq
+Here, was my frist confident fail. I went: \lq\lq Well, I have 4 aces and 52 cards in total, so I have 1/13 chances of getting an ace out and the waiting time is going to be 13 cards on average\rq\rq\,.
 
 Yes, very good. EXPECT NO, IT IS DAMN WRONG! Why? Cause we are not extracting with replacement. Then it would be correct. Not here though mate. Every time I extract a card which is not an Ace, the probability that the next card is an Ace is no more $1/13$ but it grows. After the first non-Ace we now have $4/51$, after the second $4/50$ and so on. It is clear that $13$ is an higher bound. The real number will be lower.
 
-How to think of it? Classic trick, i.e., sticks and stars. Place the Aces randomly on a table in  a straight line. Where to the other cards go between them? Well, we have $5$ positions where to put them (before the first Ace, between the Aces, and after the last Ace) and $48$ cards. As such, each \lq\lq Ace voids\rq\rq is $48/5 \approx 9.6$. So we are going to have $9.6 + 1 \, \text{(the Ace)}$ cards between Aces and before the first Ace (including it). Look at that absolutely not AI-generated picture we have in Fig.~\ref{fig:aces}
+How to think of it? Classic trick, i.e., sticks and stars. Place the Aces randomly on a table in  a straight line. Where to the other cards go between them? Well, we have $5$ positions where to put them (before the first Ace, between the Aces, and after the last Ace) and $48$ cards. As such, each \lq\lq Ace voids\rq\rq\, is $48/5 \approx 9.6$. So we are going to have $9.6 + 1 \, \text{(the Ace)}$ cards between Aces and before the first Ace (including it). Look at that absolutely not AI-generated picture we have in Fig.~\ref{fig:aces}
 
 \begin{figure}[htb!]
     \centering
@@ -132,7 +132,7 @@ Now, the condition is that given $X = x$ and $Y =y$ the two meet iff
     |y-x| \leq \frac{1}{12}\, .
 \end{equation}
 
-In this case, we can just look at probability as the \lq\lq area within the curves\rq\rq in the square $[0,1]\times[0,1]$ of $\mathbb{R}^2$. In this case, we just need to calculate the area between
+In this case, we can just look at probability as the \lq\lq area within the curves\rq\rq\, in the square $[0,1]\times[0,1]$ of $\mathbb{R}^2$. In this case, we just need to calculate the area between
 \begin{equation}
     y > x + \frac{1}{12}\,, \qquad y< x-\frac{1}{12}\, .
 \end{equation}
@@ -153,7 +153,7 @@ Well, well, well. Let us see in various cases:
 
 To wit, we have $X, Y\sim U(0,1)$ and break up the stick at position $X = x$ and $Y = y$. Now for the piece to form a triangle, neither has to be longer than $1/2$ (just geometry).
 
-So here, one could be tempted, just like above, to ask \lq\lq what is the area\rq\rq in the square $[0,1]\times[0,1]$ within the condition $|y -x| < 1/2$? Nope. It does not work. Why? 'Cause then we could have $x > 1/2$ for example. That is not enough.
+So here, one could be tempted, just like above, to ask \lq\lq what is the area\rq\rq\, in the square $[0,1]\times[0,1]$ within the condition $|y -x| < 1/2$? Nope. It does not work. Why? 'Cause then we could have $x > 1/2$ for example. That is not enough.
 
 No, let us think a bit more. Without loss of generality we can consider $x  \leq y$. Then, the conditions for which we have a triangle become
 \begin{equation}
@@ -216,7 +216,7 @@ And, therefore
 \section{Problem 15 FC --- The Theater Row}
 
 So we are looking at a group of friend who went to theater
-together. Of course, they bought up an entire row and do not bother about where they sit. A cute, nerdy girl with a brilliant career stem looks at a friend and asks: \lq\lq if we did this random sitting a 1000, no a billion times. What would be the expected value of the number of pairs of women and men sitted next to each other?\rq\rq. Her friend, a good writer which does not dabble in maths looks at her, and says \lq\lq Valentina I love you, but for the love of god, let me just see the show\rq\rq. OK, fine. We will solve it here.
+together. Of course, they bought up an entire row and do not bother about where they sit. A cute, nerdy girl with a brilliant career stem looks at a friend and asks: \lq\lq if we did this random sitting a 1000, no a billion times. What would be the expected value of the number of pairs of women and men sitted next to each other?\rq\rq\,. Her friend, a good writer which does not dabble in maths looks at her, and says \lq\lq Valentina I love you, but for the love of god, let me just see the show\rq\rq\,. OK, fine. We will solve it here.
 
 So, here is a classic case in which if I tried to solve by using combinations I would probably die before coming up with a solution. Nope. The idea is different. Here, we can simply use \textbf{the linearity of expectations}. So let us look at the 15 seats and consider all possible contiguos pairs of sits. How many are there? Well we have exactly $14$ of these. Now we define the random variables
 \begin{equation}
@@ -266,7 +266,7 @@ where $k = 1...5$ for us. Now what is the probability that one letter goes to th
 
 \section{Problem 32 GED --- Standing in a line}
 
-We have N people standing in a line. Probably at the post. Now, we declare that one is said to be \lq\lq visible \rq\rq if it is taller than all of the people in front of them.
+We have N people standing in a line. Probably at the post. Now, we declare that one is said to be \lq\lq visible \rq\rq\, if it is taller than all of the people in front of them.
 
 What is the expected number of visible people? This is similar to what we discussed in the last two problems. 
 
@@ -486,7 +486,7 @@ Therefore
 \end{equation}
 But that is just the expansion of $e^{-1}$ to the $N$-th order. Consider then that the probability should tend to $1/e \approx 36.7\%$. For example, with $N =50$ we are looking at difference below the level of $10^{-41}$. 
 
-A separate approach is instead to determine a recursion relationship between the ways $n$ letters can be wrong ($D_n$). Then one could count up to the number requested, maybe implement a DP approach. How do we do this? Well, it is clear that for $n =1$, we have $D_1 = 0$ (note that $n =0$ is not defined). Then for $n =2$ the only possibility is a swap so we obtain $D_2 = 1$. What about for $n =3$? In this case, it is clear that the only way all letters are wrong is if we have a cyclic permutation of their intended addresses. To wit, something like from A-B-C to C-A-B or B-C-A. We have in total $D_3 = 2$. How do we get something good out of this? We build it up slowly. So, let suppose to choose a letter (A) and send it to another fixed location (let us say B). Now, if A has swapped with B, the other $n-2$ letters will have $D_{n-2}$ ways to be wrong. If that is not the case, we assign as the \lq\lq right place\rq\rq to B the position A and we have now reduced the system to having $D_{n-1}$ ways to be wrong. Finally, note that the destination of the letter can be chosen in $n-1$ ways. Overall, we have then the relation
+A separate approach is instead to determine a recursion relationship between the ways $n$ letters can be wrong ($D_n$). Then one could count up to the number requested, maybe implement a DP approach. How do we do this? Well, it is clear that for $n =1$, we have $D_1 = 0$ (note that $n =0$ is not defined). Then for $n =2$ the only possibility is a swap so we obtain $D_2 = 1$. What about for $n =3$? In this case, it is clear that the only way all letters are wrong is if we have a cyclic permutation of their intended addresses. To wit, something like from A-B-C to C-A-B or B-C-A. We have in total $D_3 = 2$. How do we get something good out of this? We build it up slowly. So, let suppose to choose a letter (A) and send it to another fixed location (let us say B). Now, if A has swapped with B, the other $n-2$ letters will have $D_{n-2}$ ways to be wrong. If that is not the case, we assign as the \lq\lq right place\rq\rq\, to B the position A and we have now reduced the system to having $D_{n-1}$ ways to be wrong. Finally, note that the destination of the letter can be chosen in $n-1$ ways. Overall, we have then the relation
 \begin{equation}
     D_n = (n-1)\left[D_{n-1} + D_{n-2}\right]\, .
 \end{equation}
@@ -521,13 +521,15 @@ In this case, we want instead $1 - P(\text{none})$. We obviously get
 \begin{equation}
     \lim_{N\rightarrow\infty}P(\text{at least one}|N) = 1 - \frac{1}{e} \approx 63.3\%\, .
 \end{equation}
-Here a comment. Note that the way we wrote this same probability before was via the union of the events $A_i := \{i\text{-th key is given correctly}\}$. Are the two the same? Well yes! The union is not the overlaps of the events, it also contains in a sense the \lq\lq or\rq\rq statement.
+Here a comment. Note that the way we wrote this same probability before was via the union of the events $A_i := \{i\text{-th key is given correctly}\}$. Are the two the same? Well yes! The union is not the overlaps of the events, it also contains in a sense the \lq\lq or\rq\rq\, statement.
+
+\textit{Looking at the solutions. Yes, correct.}
 
 \section{No Book --- Pair}
 
 In how many ways can $2n$ people be split into n pairs, where only who is with whom matters? 
 
-We can do this two ways. We can choose parteners once at the time. For the first one we will have $(2n-1)$ people, for the second couple we will have to pick a partner between $(2n-3)$ and so on. Overall we will get $(2n-1)!!$ ways! Note that the choice of the unpaired person does not matter here, everyone will have to be paired anyway, it is a random choice based on \lq\lq you are the first I look at, not I will or not look at you\rq\rq.
+We can do this two ways. We can choose parteners once at the time. For the first one we will have $(2n-1)$ people, for the second couple we will have to pick a partner between $(2n-3)$ and so on. Overall we will get $(2n-1)!!$ ways! Note that the choice of the unpaired person does not matter here, everyone will have to be paired anyway, it is a random choice based on \lq\lq you are the first I look at, not I will or not look at you\rq\rq\,.
 
 Alternatively, we can consider counting. In how many ways can we get these people sorted in pairs? We can line them up in $2n!$ ways creating every two people a pair. Then we have to account for the shuffling within the pair so divide by $2^n$ and finally consider that shuffling the pairs would be ok and divide by $n!$ again. 
 

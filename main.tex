@@ -19,7 +19,7 @@
 
 \section{Introduction}
 
-We will take problems from a series of books. In partciular, we will focus on:(i) \textit{The Green-Eyed Dragons and Other Mathematical Monsters}, by David Morin, (ii) \textit{Fifty Challenging Problems in Probability with Solutions}, by Frederick Mosteller, and (iii) \textit{The Green Book} by Xinfen Zhou. These books will be referred in our index as GED, FC and GB respectively. God, I love a good sorting.
+We will take problems from a series of books. In partciular, we will focus on:(i) \textit{The Green-Eyed Dragons and Other Mathematical Monsters}, by David Morin, (ii) \textit{Fifty Challenging Problems in Probability with Solutions}, by Frederick Mosteller, (iii) \textit{The Green Book} by Xinfen Zhou, (iv) \textit{Heard on the Street}, by Timothy Falcon Crack, and (v) no-book problems from other sources. These will be referred in our index as GED, FC, GB, HS, and NB respectively. 
 
 \section{Problem 1 GED --- My name is better }
 
@@ -315,7 +315,7 @@ The number of loops grows as $\log \sqrt{N}$. Very slowly!
 \textit{Now, looking at the solutions. BOOM BABY!}
 
 \newpage
-\section{Problem QPM --- Damn Bears}
+\section{Problem NB --- Damn Bears}
 
 So this is a problem which made me laugh. The problem reads: \lq\lq An hunter moves a mile south, and then a mile east. There he spots a bear, gets scared, and runs north another mile reaching his starting points. What color was the bear?\rq\rq 
 
@@ -468,9 +468,70 @@ P(\text{FK})  \approx 0.02\%\,.
 \end{align}
 \textit{Now looking at the solutions? I had to be careful with symmetries. I had a couple of stupid slips. But lesson learned!}
 
+\section{Problem 41 GED — Letters in envelopes}
 
+For some reasons --- beyond my current understanding --- $N$ love letters are randomly put in $N$ envelops (some men just want to watch the world burn). Now, we dare to ask: what is the probability that \emph{none} go to their rightful destination?
 
+To solve this we will consider to approaches. The first one is based on the classic \emph{inclusion-exclusion} principle. To wit, given a collection of events $\{A_i\}_{i=1...N}$ we have 
+\begin{equation}
+    P\left(\bigcup_{n=1}^{N} A_n\right) = \sum_{i =1}^N P\left(A_i\right) - \sum_{i<j =1}^N P\left(A_i \cup A_j\right) + \sum_{i<j<k =1}^N P\left(A_i \cup A_j \cup A_k\right) + ...
+\end{equation}
+In our case we consider $A_i := \{i\text{-th letter is sent correctly}\}$. So, what is the probability that a specific single letter is sent correctly? Well fixing a letter, we are left with $(N-1)!$ ways to choose the destination of the other letters. In total we have $N!$ ways. So we see that $P(A_i) = 1/N$. Of course, we have $N$ letters, so that the contribution from the first term in the inclusion-exclusion formula will sum to one. Then let us consider the case for two letters. Here, we will have $(N-2)!$ to arrange the non-chosen ones, and $C(N,2)$ to pick our two cute letters. Overall, the second contribution is $1/2!$. With $n$ letter picked, we have  $(N-n)!$ ways to arrange the left-over letters and $C(N,n)$ to pick the chosen ones, getting an overall contribution of $1/n!$. Assembling our results we obtain
+\begin{equation}
+    P\left(\bigcup_{n=1}^{N} A_n\right) = \sum_{n =1}^N \frac{(-1)^{n-1}}{n!}\, .
+\end{equation}
+Therefore 
+\begin{equation}
+    P(\text{none}) = 1 -P\left(\bigcup_{n=1}^{N} A_n\right) = \sum_{n =0}^N \frac{(-1)^{n}}{n!}\, .
+\end{equation}
+But that is just the expansion of $e^{-1}$ to the $N$-th order. Consider then that the probability should tend to $1/e \approx 36.7\%$. For example, with $N =50$ we are looking at difference below the level of $10^{-41}$. 
 
+A separate approach is instead to determine a recursion relationship between the ways $n$ letters can be wrong ($D_n$). Then one could count up to the number requested, maybe implement a DP approach. How do we do this? Well, it is clear that for $n =1$, we have $D_1 = 0$ (note that $n =0$ is not defined). Then for $n =2$ the only possibility is a swap so we obtain $D_2 = 1$. What about for $n =3$? In this case, it is clear that the only way all letters are wrong is if we have a cyclic permutation of their intended addresses. To wit, something like from A-B-C to C-A-B or B-C-A. We have in total $D_3 = 2$. How do we get something good out of this? We build it up slowly. So, let suppose to choose a letter (A) and send it to another fixed location (let us say B). Now, if A has swapped with B, the other $n-2$ letters will have $D_{n-2}$ ways to be wrong. If that is not the case, we assign as the \lq\lq right place\rq\rq to B the position A and we have now reduced the system to having $D_{n-1}$ ways to be wrong. Finally, note that the destination of the letter can be chosen in $n-1$ ways. Overall, we have then the relation
+\begin{equation}
+    D_n = (n-1)\left[D_{n-1} + D_{n-2}\right]\, .
+\end{equation}
+Note that since the labeling is my choice, accounting for the choice of destination or letter to send is the same thing. Symmetry my friends. We can see that $D_4 = 9$ then and $P(\text{none}|4) = 3/8$ which is the same as we would obtain with the previous formula.
+
+\textit{Now looking at the solutions? A really hard one! But we got it right.}
+
+\section{Problem GB --- Application letters}
+
+Same same, really. The question is \lq\lq given 5 cover letters, one for each of 5 firms, and 5 envelopes addressed to those firms, with a child putting the letters into the envelopes at random, one per envelope, what's the probability that every letter goes to the wrong firm?\rq\rq
+
+Well, we can apply the formulas we have just derived for $N = 5$. We will get $P(\text{none}|5) = 11/30$.
+
+\textit{Looking at the solutions. Yup, correct.}
+
+\section{Problem 46 FC — Probabilities of Matches}
+
+Again, either $N$ letters randomly shuffled or two decks laid bare in front of each other. What is the probability of $r$ matches? 
+
+The probability is just going to be given by counting. In particular we have 
+\begin{equation}
+    P(r\,\text{matches}) = \frac{1}{N!}C(N,r)D_{N-r}\, .
+\end{equation}
+
+\textit{Looking at the solutions. Yes, correct.}
+
+\section{Problem 1.31 HS --- Random Keys}
+
+Again, almost the same. These people love this kind of things I swear. We now consider a very large number $N$ of people hand in their room keys, and the keys are handed back at random. What's the probability that at least one person gets their own key back?
+
+In this case, we want instead $1 - P(\text{none})$. We obviously get
+\begin{equation}
+    \lim_{N\rightarrow\infty}P(\text{at least one}|N) = 1 - \frac{1}{e} \approx 63.3\%\, .
+\end{equation}
+Here a comment. Note that the way we wrote this same probability before was via the union of the events $A_i := \{i\text{-th key is given correctly}\}$. Are the two the same? Well yes! The union is not the overlaps of the events, it also contains in a sense the \lq\lq or\rq\rq statement.
+
+\section{No Book --- Pair}
+
+In how many ways can $2n$ people be split into n pairs, where only who is with whom matters? 
+
+We can do this two ways. We can choose parteners once at the time. For the first one we will have $(2n-1)$ people, for the second couple we will have to pick a partner between $(2n-3)$ and so on. Overall we will get $(2n-1)!!$ ways! Note that the choice of the unpaired person does not matter here, everyone will have to be paired anyway, it is a random choice based on \lq\lq you are the first I look at, not I will or not look at you\rq\rq.
+
+Alternatively, we can consider counting. In how many ways can we get these people sorted in pairs? We can line them up in $2n!$ ways creating every two people a pair. Then we have to account for the shuffling within the pair so divide by $2^n$ and finally consider that shuffling the pairs would be ok and divide by $n!$ again. 
+
+Good game. 
 
 
 \end{document}

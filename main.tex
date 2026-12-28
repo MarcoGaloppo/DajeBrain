@@ -138,7 +138,7 @@ Now, the condition is that given $X = x$ and $Y =y$ the two meet iff
     |y-x| \leq \frac{1}{12}\, .
 \end{equation}
 
-In this case, we can just look at probability as the \lq\lq area within the curves\rq\rq\, in the square $[0,1]\times[0,1]$ of $\mathbb{R}^2$. In this case, we just need to calculate the area between
+In this case, we can just look at probability as the \lq\lq area within the curves\rq\rq\, in the square $[0,1]\times[0,1]$ of $\mathbb{R}^2$ (see Fig.~\ref{fig:gb_meeting}). In this case, we just need to calculate the area between
 \begin{equation}
     \fix{x - \frac{1}{12} \leq y \leq x+\frac{1}{12}\, .}
 \end{equation}
@@ -164,7 +164,7 @@ Well, well, well. Let us see in various cases:
 
 \subsection{Two uniform breaking points}
 
-To wit, we have $X, Y\sim U(0,1)$ and break up the stick at position $X = x$ and $Y = y$. Now for the piece to form a triangle, neither has to be longer than $1/2$ (just geometry).
+To wit, we have $X, Y\sim U(0,1)$ and break up the stick at position $X = x$ and $Y = y$. Now for the piece to form a triangle, neither has to be longer than $1/2$ (just geometry, see Fig.~\ref{fig:gb_stick}).
 
 \begin{figure}[htb!]
     \centering
@@ -239,7 +239,7 @@ And, therefore
 So we are looking at a group of friends\fix{, 8 men and 7 women,} who went to the theater
 together. Of course, they bought up an entire row and do not bother about where they sit. A cute, nerdy girl with a brilliant career stem looks at a friend and asks: \lq\lq if we did this random sitting a 1000, no a billion times. What would be the expected value of the number of pairs of women and men seated next to each other?\rq\rq\,. Her friend, a good writer which does not dabble in maths looks at her, and says \lq\lq Valentina I love you, but for the love of god, let me just see the show\rq\rq\,. OK, fine. We will solve it here.
 
-So, here is a classic case in which if I tried to solve by using combinations I would probably die before coming up with a solution. Nope. The idea is different. Here, we can simply use \textbf{the linearity of expectations}. So let us look at the 15 seats and consider all possible contiguous pairs of seats. How many are there? Well we have exactly $14$ of these. Now we define the random variables
+So, here is a classic case in which if I tried to solve by using combinations I would probably die before coming up with a solution. Nope. The idea is different. Here, we can simply use \textbf{the linearity of expectations}. So let us look at the 15 seats and consider all possible contiguous pairs of seats (see Fig.~\ref{fig:fc15_theatre}). How many are there? Well we have exactly $14$ of these. Now we define the random variables
 \begin{equation}
     X_{ij} = \begin{cases} 
         1 & \text{if } (i,j) \text{ correspond to a man-woman or woman-man arrangement,} \\ 
@@ -280,7 +280,7 @@ In these problems is always helpful to think of the extraction of elements (in t
 
 \section{Problem 45 FC --- Average Number of Matches}
 
-Here we have a similar problem as before. Let us consider the 5 envelopes to be sent to 5 addresses. We do this randomly. What is the expected value of letters that will go at the right place? 
+Here we have a similar problem as before. Let us consider the 5 envelopes to be sent to 5 addresses. We do this randomly. What is the expected value of letters that will go at the right place (see Fig.~\ref{fig:ged41_letters})? 
 
 We use again the linearity of expectations. We number the letters (our choice!) and we define once more the random variables
 \begin{equation}
@@ -295,7 +295,7 @@ where $k = 1...5$ for us. Now what is the probability that one letter goes to th
 
 \section{Problem 32 GED --- Standing in a line}
 
-We have N people standing in a line. Probably at the post. Now, we declare that one is said to be \lq\lq visible \rq\rq\, if it is taller than all of the people in front of them.
+We have N people standing in a line. Probably at the post. Now, we declare that one is said to be \lq\lq visible \rq\rq\, if it is taller than all of the people in front of them (see Fig.~\ref{fig:ged32_line}).
 
 What is the expected number of visible people? This is similar to what we discussed in the last two problems. 
 
@@ -320,7 +320,7 @@ with $\gamma = 0.577$.
 
 A very Italian problem. I like it.
 
-So we have a ball with $N$ spaghetti (hoping here we are above 150 grams at least). For some reason --- unknown to an Italian --- we start taking the ends of the spaghetti and tie them together. We keep going in a feast of needs for loops until no ends are left. What is the expected number of loops? 
+So we have a ball with $N$ spaghetti (hoping here we are above 150 grams at least). For some reason --- unknown to an Italian --- we start taking the ends of the spaghetti and tie them together (see Fig.~\ref{fig:ged34_strands}). We keep going in a feast of needs for loops until no ends are left. What is the expected number of loops? 
 
 Here we want to use again the linearity of expectations. But one has to look for a complete table of possibilities first. In this case, what is it? Well, the point is that the final number of loops is the sum of the number of loops obtained at each iteration of this nonsense. But, how many iterations do we have? We have $2N$ ends of spaghetti and each time I eliminate two. We have thus $N$ passages. That is our table. 
 We thus number these passages and define the random variables for $i = 1, ... ,\fix{N}$
@@ -361,7 +361,7 @@ The number of loops grows as $\log \sqrt{N}$. Very slowly! \fix{To be precise it
 
 So this is a problem which made me laugh. The problem reads: \lq\lq A hunter moves a mile south, and then a mile east. There he spots a bear, gets scared, and runs north another mile reaching his starting point. What color was the bear?\rq\rq 
 
-Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along two meridians...). In particular, we must be at the North Pole. From the South Pole you cannot walk south. Therefore, the bear was white!
+Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along two meridians...). In particular, we must be at the North Pole (see Fig.~\ref{fig:nb_bear}). From the South Pole you cannot walk south. Therefore, the bear was white!
 
 \begin{figure}[htb!]
     \centering
@@ -373,7 +373,7 @@ Sounds insane. But it is not. The solution is hidden in that weird bit in which 
 
 \section{Problem 14 FC --- Collecting Coupons}
 
-A classic. One has to collect $N$ coupons, all different. What is the expected number of boxes one has to buy to get them all. This is kind of a generalization of what we were discussing above. Not the spaghetti do not worry.
+A classic. One has to collect $N$ coupons, all different. What is the expected number of boxes one has to buy to get them all (see Fig.~\ref{fig:fc14_coupons}). This is kind of a generalization of what we were discussing above. Not the spaghetti do not worry.
 
 The reasoning is as follows. The first time I buy a box I get a new coupon. $N-1$ left. The second time I buy a box I have $(N-1)/N$ probabilities of finding a new one, hence I will have to buy, on average, $N/(N-1)$ boxes. Once I am looking for the $k$-th coupon I will need \fix{$N/(N-k+1)$ boxes}. So overall:
 \begin{equation}
@@ -393,7 +393,7 @@ Hence for $N = 50$ we will need about $225$ boxes in total!
 
 \section{Problem 35 FC --- The Cliff-Hanger}
 
-A mate is one step to the left to fall off from a cliff. Bad situation if you ask me. I would not want to be there at all. To the right he has literally infinity. They could wander off into the unknown. This mate will move with probability $p = 2/3$ to the right, and with probability $q = 1/3$ to the left. What is the probability that he ever falls from the cliff starting at the 1 meter point right of the cliff? 
+A mate is one step to the left to fall off from a cliff. Bad situation if you ask me. I would not want to be there at all. To the right he has literally infinity. They could wander off into the unknown. This mate will move with probability $p = 2/3$ to the right, and with probability $q = 1/3$ to the left (see Fig.~\ref{fig:fc35_cliff}). What is the probability that he ever falls from the cliff starting at the 1 meter point right of the cliff? 
 
 Here is where one tries to work with a martingale. But which one. \fix{Since the probabilities are not equal, we cannot just use something like $M = X$: on average he drifts to the right, so $X$ is not a martingale.} Let us write down in general the equation for the variable $f_k$ being the probability of ever falling whilst being at step $k$. We get 
 \begin{equation}
@@ -441,7 +441,7 @@ Solving it gives \fix{$P(\text{win}|B) = \frac{1}{(10/9)^{20}+1} \approx 10.8\%$
 
 \section{Problem GB --- Drunk man}
 
-Same same, but different from the whimsically suicidal mate of the cliff. A drunk man is on a bridge 100 metres long, 17 metres from one end. Each step takes him one metre forwards or backwards, with probability 1/2 each. How many steps does he take, on average, before he reaches either end of the bridge?
+Same same, but different from the whimsically suicidal mate of the cliff (Fig.~\ref{fig:fc35_cliff}). A drunk man is on a bridge 100 metres long, 17 metres from one end. Each step takes him one metre forwards or backwards, with probability 1/2 each. How many steps does he take, on average, before he reaches either end of the bridge?
 
 How do we approach this? But with a Martingale of course (and to be precise 2 of them)! And in this case, we are looking at its position first, so $M = X$. We thus have 
 $17 = P(X=100)\times100\,.$
@@ -457,7 +457,7 @@ Here we have another very Italian problem. Not bad. The set up: $N$ people are s
 
 This set up is related to our recent random walk/martingales problems. Indeed, it is just about the same but now the random walk happens on a compactified real line, i.e., a circle. 
 
-Let us then start with the first question. To solve this imagine the random walk proceeding for a while on the circle. Now, if we were to highlight the seats which already were blessed with the spaghettiera they would make a \emph{continuous} arc, with the spaghettiera being at one of its ends. \fix{Now, look at my seat. Sooner or later the spaghettiera reaches one of my two neighbours for the first time. From there, I am the last one if and only if it gets to my other neighbour before it gets to me. Namely, it has to go all the way around the table ($N-2$ seats) before making the single step towards me. This is again the drunk man on his bridge, one step from one end, so $P(\text{last~visited}) = 1/(N-1)$. And nothing here depends on where I sit! The people right next to the starting seat are as likely to be last as the ones right across the table.} Note that if we had just two seats, then the probability of being the last one (given that we are not the first) comes out to be $1$, and $1/2$ if we have $3$ seats instead. As expected.
+Let us then start with the first question. To solve this imagine the random walk proceeding for a while on the circle. Now, if we were to highlight the seats which already were blessed with the spaghettiera they would make a \emph{continuous} arc, with the spaghettiera being at one of its ends (see Fig.~\ref{fig:gb_table}). \fix{Now, look at my seat. Sooner or later the spaghettiera reaches one of my two neighbours for the first time. From there, I am the last one if and only if it gets to my other neighbour before it gets to me. Namely, it has to go all the way around the table ($N-2$ seats) before making the single step towards me. This is again the drunk man on his bridge, one step from one end, so $P(\text{last~visited}) = 1/(N-1)$. And nothing here depends on where I sit! The people right next to the starting seat are as likely to be last as the ones right across the table.} Note that if we had just two seats, then the probability of being the last one (given that we are not the first) comes out to be $1$, and $1/2$ if we have $3$ seats instead. As expected.
 
 Now, what is instead the average number of steps needed for the spaghettiera to go everywhere? Let us go back to the idea of the arc and the two ends. We can \emph{choose coordinates} (and hence imprint zero impact) such that the seat beyond one of the current ends is labeled as the $0$ seat and the one beyond the other end is the $k+1$-th seat, for a $k$ seats-long arc. Without loss of generality we can take of course the spaghettiera being at the seat labeled $1$. We can then ask what is the average number of steps $n_k$ to reach either end. This is standard and is given by considering the two martingales $M = X$ and $M' = X^2 - m$, with $X$ being the labeled position and $m$ the number of steps taken. So we have, $p_{k+1}^{\text{first}} = 1/(k+1)$, and \fix{$1 = \frac{1}{k+1}(k+1)^2 - n_k$, which gives} $n_k = k$. Therefore we have
 \begin{equation}
@@ -518,7 +518,7 @@ Solving these equations \fix{gives $E_{HH} = 8$, $E_H = 12$ and $E_\varnothing =
 
 \section{Problem GB --- Poker Hands}
 
-Here we do a bit of geology. We make lists of stuff (jokes aside geology is quite cool!). So, essentially, the point is that we have been dealt a hand, and we are tasked with finding out how likely or not that hand is. In particular, what if we are dealt: 
+Here we do a bit of geology. We make lists of stuff (jokes aside geology is quite cool!). So, essentially, the point is that we have been dealt a hand, and we are tasked with finding out how likely or not that hand is. In particular, what if we are dealt (see Fig.~\ref{fig:gb_poker}): 
 \begin{enumerate}
     \item a full house, i.e., three cards of one rank and two of another, like K K K 7 7;
     \item two pairs, namely, two of one rank, two of another, and a fifth card of a third rank, like K K 7 7 2;
@@ -585,7 +585,7 @@ Note that since the labeling is my choice, accounting for the choice of destinat
 
 \section{Problem GB --- Application letters}
 
-Same same, really. The question is \lq\lq given 5 cover letters, one for each of 5 firms, and 5 envelopes addressed to those firms, with a child putting the letters into the envelopes at random, one per envelope, what's the probability that every letter goes to the wrong firm?\rq\rq
+Same same, really (see again Fig.~\ref{fig:ged41_letters}). The question is \lq\lq given 5 cover letters, one for each of 5 firms, and 5 envelopes addressed to those firms, with a child putting the letters into the envelopes at random, one per envelope, what's the probability that every letter goes to the wrong firm?\rq\rq
 
 Well, we can apply the formulas we have just derived for $N = 5$. We will get $P(\text{none}|5) = \fix{44/120} = 11/30$.
 
@@ -593,7 +593,7 @@ Well, we can apply the formulas we have just derived for $N = 5$. We will get $P
 
 \section{Problem 46 FC — Probabilities of Matches}
 
-Again, either $N$ letters randomly shuffled or two decks laid bare in front of each other. What is the probability of $r$ matches? 
+Again, either $N$ letters randomly shuffled (Fig.~\ref{fig:ged41_letters}) or two decks laid bare in front of each other. What is the probability of $r$ matches? 
 
 The probability is just going to be given by counting. In particular we have 
 \begin{equation}
@@ -605,7 +605,7 @@ The probability is just going to be given by counting. In particular we have
 
 \section{Problem 1.31 HS --- Random Keys}
 
-Again, almost the same. These people love this kind of things I swear. We now consider a very large number $N$ of people hand in their room keys, and the keys are handed back at random. What's the probability that at least one person gets their own key back?
+Again, almost the same (just swap the letters of Fig.~\ref{fig:ged41_letters} for keys). These people love this kind of things I swear. We now consider a very large number $N$ of people hand in their room keys, and the keys are handed back at random. What's the probability that at least one person gets their own key back?
 
 In this case, we want instead $1 - P(\text{none})$. We obviously get
 \begin{equation}

@@ -3,6 +3,10 @@
 \usepackage{amsmath,mathtools,amsfonts,tikz-cd,amssymb}
 \title{Daje Sisyphus and daje Wu Gang}
 \date{}
+% Every correction is wrapped in \fix{...} and shows in red.
+% When you are happy, swap the two lines below and all turns black.
+\newcommand{\fix}[1]{{\color{red}#1}}
+%\newcommand{\fix}[1]{#1}
 
 \begin{document}
 
@@ -10,7 +14,7 @@
 
 
 \begin{abstract}
-    Dear future me. This is an account of your fun (and suffering) in solving brain teasers, math problems, statistics and probability questions all in the vane effort to prepare for quant interviews. Honestly, the hubris. Staggering. I suppose no other soul will ever read this --- if you do I can only assume you are a recruiter or have made a very bad decision (or both, who am I to say). But just to be clear, the title of this document comes from the very obvious analogy of my efforts with those of Sisyphus (damn rock) and Wu Gang (damn tree). Daje ragazzi.
+    Dear future me. This is an account of your fun (and suffering) in solving brain teasers, math problems, statistics and probability questions all in the vain effort to prepare for quant interviews. Honestly, the hubris. Staggering. I suppose no other soul will ever read this --- if you do I can only assume you are a recruiter or have made a very bad decision (or both, who am I to say). But just to be clear, the title of this document comes from the very obvious analogy of my efforts with those of Sisyphus (damn rock) and Wu Gang (damn tree). Daje ragazzi.
 \end{abstract}
 
 \newpage
@@ -19,20 +23,22 @@
 
 \section{Introduction}
 
-We will take problems from a series of books. In partciular, we will focus on:(i) \textit{The Green-Eyed Dragons and Other Mathematical Monsters}, by David Morin, (ii) \textit{Fifty Challenging Problems in Probability with Solutions}, by Frederick Mosteller, (iii) \textit{The Green Book} by Xinfen Zhou, (iv) \textit{Heard on the Street}, by Timothy Falcon Crack, and (v) no-book problems from other sources. These will be referred in our index as GED, FC, GB, HS, and NB respectively. 
+We will take problems from a series of books. In particular, we will focus on:(i) \textit{The Green-Eyed Dragons and Other Mathematical Monsters}, by David Morin, (ii) \textit{Fifty Challenging Problems in Probability with Solutions}, by Frederick Mosteller, (iii) \textit{The Green Book} by Xinfeng Zhou, (iv) \textit{Heard on the Street}, by Timothy Falcon Crack, and (v) no-book problems from other sources. These will be referred in our index as GED, FC, GB, HS, and NB respectively. 
 
 \section{Problem 1 GED --- My name is better }
 
 To approach the problem of being a snitch with respect to $100$ blue eyes white dragons I think it is better to reduce the scale first. 
 
-What if there was a single (possibly at this point insane) dragon and I told them \lq\lq Hey, at least one of you has blue eyes\rq\rq. They would be confused (since it is only one). And would also now that they have for sure blue eyes. And off to being a sparrow they go (whilst being pissy at me). 
+What if there was a single (possibly at this point insane) dragon and I told them \lq\lq Hey, at least one of you has blue eyes\rq\rq. They would be confused (since it is only one). And would also know that they have for sure blue eyes. And off to being a sparrow they go (whilst being pissy at me). 
 
 What if there are only two dragons now? I still snitch and say the same. Both dragons know that the other has blue eyes. Now. Dragon Peppe knows that dragon Francesca has blue eyes, and that dragon Francesca sees his eyes colour. Both are logical. Logically, if dragon Francesca did not see dragon Peppe as blue-eyed, she would know that she had blue eyes and would need to go and transform. And the other way around for dragon Peppe with respect to dragon Francesca. They do not talk about eye colour of course. But as midnight strikes and neither fulfills their sacred oath...SHOCK! They now both know that they must have blue eyes. And thus, the next day they both transform at midnight. Sad ending unlocked. 
 
-Now, what happens when we consider $N = 3$ dragons? Franesca, Peppe and Andrea. Well. Peppe knows that Francesca and Andrea are blue-eyed. He also knows that Francesca also knows that Andrea is blue-eyed as they both see him. And he knows that Andrea also sees Francesca as blue-eyed. Of course, this is true for each dragon's perspective. But, what happens at midnight when the clock strikes? Well, no one transforms as all already see a dragon with blue eyes. But here the chain of \lq\lq oh, no, oh no...\rq\rq~ starts. Because, if no one transforms this means that at least two have blue eyes, and therefore (logic follow-up all three). Indeed, if only one (not at least one, but only one) had blue eyes, they would have had to transform, which means that actually two must have blue eyes. Now if one assumes to not be blue eyed, it reasons that the other two will understand that there are exactly two blue-eyed dragons. They will then transform. But midnight strikes and nothing happens! As such, they all conclude they must be blue-eyed. To understand the embarassing situation see Fig.~\ref{fig:blue_eyed}. Now, all transforms and Kaiba once again wins. That sneaky billionaire. 
+Now, what happens when we consider $N = 3$ dragons? Francesca, Peppe and Andrea. Well. Peppe knows that Francesca and Andrea are blue-eyed. He also knows that Francesca also knows that Andrea is blue-eyed as they both see him. And he knows that Andrea also sees Francesca as blue-eyed. Of course, this is true for each dragon's perspective. But, what happens at midnight when the clock strikes? Well, no one transforms as all already see a dragon with blue eyes. But here the chain of \lq\lq oh, no, oh no...\rq\rq~ starts. Because, if no one transforms this means that at least two have blue eyes, and therefore (logic follow-up all three). Indeed, if only one (not at least one, but only one) had blue eyes, they would have had to transform, which means that actually two must have blue eyes. Now if one assumes to not be blue eyed, it reasons that the other two will understand that there are exactly two blue-eyed dragons. They will then transform. But midnight strikes and nothing happens! As such, they all conclude they must be blue-eyed. To understand the embarrassing situation see Fig.~\ref{fig:blue_eyed}. Now, all transforms and Kaiba once again wins. That sneaky billionaire. 
 
-We can then see how this patters clearly propagates forward up to 100. So we conclude that 100 dragons will transform on the 100th night. Sad ending for real.
-\newpage
+We can then see how this pattern clearly propagates forward up to 100. So we conclude that 100 dragons will transform on the 100th night. Sad ending for real.
+
+\fix{But what did I actually tell them, since each of them could already see 99 pairs of blue eyes? I made it \emph{common knowledge}. With two dragons, both already knew that there was a blue-eyed dragon. But Peppe did not know that Francesca knew it. After I snitch he does, and only then can he learn something from her not transforming. With 100 dragons it is the same, just with a longer chain of \lq\lq he knows that she knows that...\rq\rq}
+%\newpage
 \begin{figure}[htb!]
     \centering
     \includegraphics[width=\linewidth]{Plots/Kaiba.png}
@@ -40,7 +46,7 @@ We can then see how this patters clearly propagates forward up to 100. So we con
     \label{fig:blue_eyed}
 \end{figure}
 
-\textit{Now, looking at the solution. It is way easier to see that if one reasons by \lq\lq the dragon I am considering removes himself from having blue eyes, then we have that a $N$ case reduces for the reaming dragons to the $N-1$ case\rq\rq, and it is then easy to prove for induction how things go. Damn it. It was better than mine.}
+\textit{Now, looking at the solution. It is way easier to see that if one reasons by \lq\lq the dragon I am considering removes himself from having blue eyes, then we have that a $N$ case reduces for the remaining dragons to the $N-1$ case\rq\rq, and it is then easy to prove for induction how things go. Damn it. It was better than mine.}
 
 \section{Problem 2 GED --- Simpson's paradox}
 
@@ -48,9 +54,9 @@ This one was not that complicated (thankfully) and I got it right on the first t
 
 The point is very simple. Averages, and any other statistical measure, is dependent on the number of observations you are looking at. And quoting a statistical measure without specifying the number of points is ridiculous. For example. My math professor in high school once played with us at water-bottle-flipping during a random moment in time now lost forever (boredom good for your soul trust me). He played a single round, won, and retired as a true champion. His average of win per try at water-bottle-flipping per that year is one. Well, it is much higher than my average that year. But I tried many times (maybe too many, I was a really poor player). He tried once. His average and my average have different meanings. 
 
-Now, looking at the question. The solution is easy. Player B the second year played way less games (or whatever it is, not a baseball fan) then the first, in such a way that the average over the two years actually anchors to the first year for player B and to the average of the two years for player A.
+Now, looking at the question. The solution is easy. Player B the second year played way less games (or whatever it is, not a baseball fan) than the first, in such a way that the average over the two years actually anchors to the first year for player B and to the average of the two years for player A.
 
-Example! Consider that both players have as averages for the first year $\bar{x}_A^{(1)} = 10$ and $\bar{x}_B^{(1)} = 9$, with $N =1000$ games each. But now, in the second year we have $\bar{x}_A^{(2)} = 2$ still for $N = 1000$ games, whilst we only have one single game played by player B which matters for our statistics. Namely, we have $\bar{x}_B^{(2)} = x_{B|N+1}$, where $x_{B|i}$ is the $i$-th observation for player B. We now want gauge at when 
+Example! Consider that both players have as averages for the first year $\bar{x}_A^{(1)} = 10$ and $\bar{x}_B^{(1)} = 9$, with $N =1000$ games each. But now, in the second year we have $\bar{x}_A^{(2)} = 2$ still for $N = 1000$ games, whilst we only have one single game played by player B which matters for our statistics. Namely, we have $\bar{x}_B^{(2)} = x_{B|N+1}$, where $x_{B|i}$ is the $i$-th observation for player B. We now want to gauge when 
 \begin{align*}
      \bar{x}_B^{(1+2)} > \bar{x}_A^{(1+2)} \, ,
 \end{align*}
@@ -61,11 +67,11 @@ is true given that $\bar{x}_A^{(1)} > \bar{x}_B^{(1)} $ and $\bar{x}_A^{(2)} > \
      &\Rightarrow  \frac{N}{N+1}\bar{x}_{B}^{(1)}+ \frac{x_{B|N+1}}{N+1}> \frac{1}{2}\left(\bar{x}_{A}^{(1)}+\bar{x}_{A}^{(2)}\right)\\
       &\Rightarrow  {x_{B|N+1}}> \frac{N+1}{2}\left(\bar{x}_{A}^{(1)}+\bar{x}_{A}^{(2)} -\frac{2N}{N+1}\bar{x}_{B}^{(1)} \right) \, .
 \end{align*}
-For $N = 10$,  $\bar{x}_A^{(1)} = 12/11$ and $\bar{x}_A^{(2)} = 9/11$ and $\bar{x}_B^{(1)} = 1$ we have as sufficient condition
+\fix{With the numbers above, i.e., $N = 1000$, $\bar{x}_A^{(1)} = 10$, $\bar{x}_A^{(2)} = 2$ and $\bar{x}_B^{(1)} = 9$, the condition becomes}
 \begin{equation*}
-     {x_{B|N+1}}> 0 \, .
+     \fix{x_{B|N+1} > -2994 \, .}
 \end{equation*}
-As such, it is clear that a simple choice like $x_{B|N+1} = 1$ would suffice. The point is always that when averaging different samples, the weights matter, i.e.,
+\fix{So any score at all works! We only have to remember that player B must also do worse than player A in the second year, i.e., $x_{B|N+1} < 2$. A simple choice like $x_{B|N+1} = 1$ does it: over the two years player A averages $6$, whilst player B averages $9001/1001 \approx 8.99$.} The point is always that when averaging different samples, the weights matter, i.e.,
 \begin{equation*}
     \bar{x}^{(1+2)} = \frac{N_1}{N_1+N_2}\bar{x}^{(1)} + \frac{N_2}{N_1+N_2}\bar{x}^{(2)} \, .
 \end{equation*}
@@ -74,9 +80,9 @@ As such, it is clear that a simple choice like $x_{B|N+1} = 1$ would suffice. Th
 
 \section{Problem 25 GED --- Flipping a Coin}
 
-Well well well. This one I had fun with, but it is relatively well known as the gambler's ruin problem. 
+Well well well. This one I had fun with, but \fix{its second half is well known as the St.~Petersburg paradox.} 
 
-So, supposing we get an amount in dollars equal to the (fair) coin flips for before we obtain a tail (T). What is the expected value of the game. In this case, we can just consider a Markov chain that ends at T and write the following equations: 
+So, supposing we get an amount in dollars \fix{equal to the number of (fair) coin flips up to and including the first tail (T).} What is the expected value of the game. In this case, we can just consider a Markov chain that ends at T and write the following equations: 
 \begin{align*}
     &E_{0} = 1 + \frac{1}{2}E_H \, ,\\
     &E_{H} = 1 + \frac{1}{2}E_H \, ,
@@ -88,7 +94,7 @@ Now, what would be the expected value if I got paid $2^{n-1}\$$. Eh, I do like t
     E[2^{n-1}] &= \sum_{i = 1}^{\infty}2^{i-1}P(i-1 \times \text{H, and then one T}) = \\
     & = \sum_{i = 1}^{\infty}2^{i-1}\left(\frac{1}{2^i}\right) = \\& = \sum_{i = 1}^{\infty}\frac{1}{2} = +\infty \, .\\
 \end{align*}
-Take that Elon. Does it make sense? No, it does not form a single player perspective. Because no player plays all of the paths. The point is that here the dynamic is non-ergodic! 
+Take that Elon. Does it make sense? No, it does not from a single player perspective. Because no player plays all of the paths. The point is that here the dynamic is non-ergodic! \fix{And if I only get to play $N$ games, I should expect about $\frac{1}{2}\log_2 N$ dollars per game: it grows with $N$, but painfully slowly.} 
 
 \textit{Solution added nothing. Actually, it missed the problem of having an additive dynamic to be ergodic. A win!}
 
@@ -96,19 +102,19 @@ Take that Elon. Does it make sense? No, it does not form a single player perspec
 
 This is another relatively easy one in my opinion. It is essentially a randomization of the starting position. 
 
-When we pick up an envelope with value $X$ and another envelope is presented to us with value $X/2$ or $2X$ with equal probability, our returns under trading are $-X/2$ and $X$. As they have equal probability we have clearly a positive expected return of $X/2$. Trade for the love of sweet money.
+When we pick up an envelope with value $X$ and another envelope is presented to us with value $X/2$ or $2X$ with equal probability, our returns under trading are $-X/2$ and $X$. As they have equal probability we have clearly a positive expected return of \fix{$\frac{1}{2}\left(X - \frac{X}{2}\right) = \frac{X}{4}$}. Trade for the love of sweet money.
 
-However, when two envelopes are placed in front of us by some tricky creature with respective values $X$ and $2X$, and then we pick one up, look in it, and then decide to trade things change. We do not have information about our starting position! That too is a random variable. Our initial position is now at a value of $3X/2$!. As such now the return on trading are $-X/2$ and $X/2$. expected return of zero. And therefore, my good sir, I SHALL NOT TRADE. I like my stuff.
+However, when two envelopes are placed in front of us by some tricky creature with respective values $X$ and $2X$, and then we pick one up, look in it, and then decide to trade things change. We do not have information about our starting position! That too is a random variable. \fix{If I am holding $X$, trading gives me $+X$. If I am holding $2X$, trading gives me $-X$. The two are equally likely, so the expected return is zero: on average I have $3X/2$ in my hands both before and after the trade.} And therefore, my good sir, I SHALL NOT TRADE. I like my stuff.
 
 \textit{Looking at the solution now. Quite good. Goes into it deeply but does not mention randomization of the initial state, which I found interesting.}
 
 \section{Problem 27 GED --- Waiting for an Ace}
 
-Here, was my frist confident fail. I went: \lq\lq Well, I have 4 aces and 52 cards in total, so I have 1/13 chances of getting an ace out and the waiting time is going to be 13 cards on average\rq\rq
+Here, was my first confident fail. I went: \lq\lq Well, I have 4 aces and 52 cards in total, so I have 1/13 chances of getting an ace out and the waiting time is going to be 13 cards on average\rq\rq
 
-Yes, very good. EXPECT NO, IT IS DAMN WRONG! Why? Cause we are not extracting with replacement. Then it would be correct. Not here though mate. Every time I extract a card which is not an Ace, the probability that the next card is an Ace is no more $1/13$ but it grows. After the first non-Ace we now have $4/51$, after the second $4/50$ and so on. It is clear that $13$ is an higher bound. The real number will be lower.
+Yes, very good. EXCEPT NO, IT IS DAMN WRONG! Why? Cause we are not extracting with replacement. Then it would be correct. Not here though mate. Every time I extract a card which is not an Ace, the probability that the next card is an Ace is no more $1/13$ but it grows. After the first non-Ace we now have $4/51$, after the second $4/50$ and so on. It is clear that $13$ is an \fix{upper} bound. The real number will be lower.
 
-How to think of it? Classic trick, i.e., sticks and stars. Place the Aces randomly on a table in  a straight line. Where to the other cards go between them? Well, we have $5$ positions where to put them (before the first Ace, between the Aces, and after the last Ace) and $48$ cards. As such, each \lq\lq Ace voids\rq\rq is $48/5 \approx 9.6$. So we are going to have $9.6 + 1 \, \text{(the Ace)}$ cards between Aces and before the first Ace (including it). Look at that absolutely not AI-generated picture we have in Fig.~\ref{fig:aces}
+How to think of it? Classic trick, i.e., \fix{stars and bars}. Place the Aces randomly on a table in  a straight line. Where do the other cards go between them? Well, we have $5$ positions where to put them (before the first Ace, between the Aces, and after the last Ace) and $48$ cards. \fix{Each of the $48$ cards is equally likely to end up in any of the $5$ positions.} As such, each \lq\lq Ace void\rq\rq~is $48/5 \mathrel{\fix{=}} 9.6$. So we are going to have $9.6 + 1 \, \text{(the Ace)}$ cards between Aces and before the first Ace (including it). \fix{The answer is then $10.6$ cards on average, and not $13$.} Look at that absolutely not AI-generated picture we have in Fig.~\ref{fig:aces}
 
 \begin{figure}[htb!]
     \centering
@@ -121,7 +127,7 @@ How to think of it? Classic trick, i.e., sticks and stars. Place the Aces random
 
 \section{Problem GB --- Meeting time}
 
-We have to busy businessmen that want to meet, maybe they are secret lovers! But also maybe not. Regardless, they will meet only if they manage to come within 5 minutes of each other at a specific train station with both of them being really dumb and showing up randomly and uniformly between $15:00$ and $16:00$. Go figure. 
+We have two busy businessmen that want to meet, maybe they are secret lovers! But also maybe not. Regardless, they will meet only if they manage to come within 5 minutes of each other at a specific train station with both of them being really dumb and showing up randomly and uniformly between $15:00$ and $16:00$. Go figure. 
 
 So, we can easily map the hour to a $[0,1]$ interval and then we are dealing with two random variables such that
 \begin{equation}
@@ -134,12 +140,19 @@ Now, the condition is that given $X = x$ and $Y =y$ the two meet iff
 
 In this case, we can just look at probability as the \lq\lq area within the curves\rq\rq in the square $[0,1]\times[0,1]$ of $\mathbb{R}^2$. In this case, we just need to calculate the area between
 \begin{equation}
-    y > x + \frac{1}{12}\,, \qquad y< x-\frac{1}{12}\, .
+    \fix{x - \frac{1}{12} \leq y \leq x+\frac{1}{12}\, .}
 \end{equation}
-Turns out this gives
+\fix{What is left out are two triangles, which put together make a square of side $11/12$. Hence}
 \begin{equation}
-    P(\text{meeting)} = \frac{23}{144}\, .
+    P(\text{meeting}) = \fix{1 - \left(\frac{11}{12}\right)^2} = \frac{23}{144}\, .
 \end{equation}
+
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/gb_meeting.png}
+    \caption{One hour, two businessmen, and very little planning.}
+    \label{fig:gb_meeting}
+\end{figure}
 
 \textit{Looking at the solution now. Nothing to add, spot on.}
 
@@ -153,6 +166,14 @@ Well, well, well. Let us see in various cases:
 
 To wit, we have $X, Y\sim U(0,1)$ and break up the stick at position $X = x$ and $Y = y$. Now for the piece to form a triangle, neither has to be longer than $1/2$ (just geometry).
 
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/gb_stick.png}
+    \caption{The dog had other plans for the stick.}
+    \label{fig:gb_stick}
+\end{figure}
+
+
 So here, one could be tempted, just like above, to ask \lq\lq what is the area\rq\rq in the square $[0,1]\times[0,1]$ within the condition $|y -x| < 1/2$? Nope. It does not work. Why? 'Cause then we could have $x > 1/2$ for example. That is not enough.
 
 No, let us think a bit more. Without loss of generality we can consider $x  \leq y$. Then, the conditions for which we have a triangle become
@@ -160,7 +181,7 @@ No, let us think a bit more. Without loss of generality we can consider $x  \leq
     x \leq \frac{1}{2}\,, \qquad 1-y \leq \frac{1}{2}\,, \qquad y -x \leq \frac{1}{2}\,.
 \end{equation} 
 
-We can thus calculate the area within this triangle ($1/8$) and then double it (situation symmetric with respect to $x$, and $y$ being the smallest one. We thus obtain the classic
+We can thus calculate the area within this triangle ($1/8$) and then double it (situation symmetric with respect to $x$, and $y$ being the smallest one). We thus obtain the classic
 
 \begin{equation}
  P(\triangle) = \frac{1}{4}\, .
@@ -170,7 +191,7 @@ We can thus calculate the area within this triangle ($1/8$) and then double it (
 
 Suppose now, we have our $X$ and $Y$. But now no. I decide to break only along the piece closer to the left-end of the stick. Then I break the right-hand piece again. What is \emph{now} the chance of making a triangle?
 
-Naively, we could go with $1/4$. Why would it matter the order in which I break them. I see your point oh old me. But you are a moron. Listen up. When we first break it for the one closest to the left-end we create a bit of a problem. \textbf{Indeed, now we now that the second breaking point is uniformly distributed between $X$ and $1$!}
+Naively, we could go with $1/4$. Why would it matter the order in which I break them. I see your point oh old me. But you are a moron. Listen up. When we first break it for the one closest to the left-end we create a bit of a problem. \textbf{Indeed, now we know that the second breaking point is uniformly distributed between $X$ and $1$!}
 
 As such we are in this situationship with respect to the lengths of each piece:
 \begin{equation}
@@ -195,16 +216,16 @@ This one can seem complicated. Because, OK how do I damn model breaking the larg
 
 But then I can simply recall the work I already did. Memory is a wonderful thing.
 
-The point is that the situation did not change much from before. We break once, then break again. Simply we take now take the piece of length $X$ or of length $(1-X)$ based on which is longer. But, by simmetry this is just the same damn situation flipped. Just invert the stick for crying out loud. As such we can easily conclude that the probaility now is going to double, i.e., 
+The point is that the situation did not change much from before. We break once, then break again. Simply we now take the piece of length $X$ or of length $(1-X)$ based on which is longer. But, by symmetry this is just the same damn situation flipped. Just invert the stick for crying out loud. As such we can easily conclude that the probability now is going to double\fix{. Breaking the right-hand piece again only works if $x < 1/2$, whilst breaking the longest one works on both sides}, i.e., 
 
 \begin{equation}
-    P(\triangle|\text{large piece}) = 2\log2 - 1 \approx0.38 \, .
+    P(\triangle|\text{large piece}) = 2\log2 - 1 \approx \fix{0.39} \, .
 \end{equation}
-Note that now the triangle configuration is more likely, since we break off the largest of the two piece.
+Note that now the triangle configuration is more likely, since we break off the largest of the two pieces.
 
 \subsection{Break once, then flip a coin and pick}
 
-Finally, consider choosing by coin-flip which of the two pieces of stick obtained we should go for. This is a \emph{random} choice, not one \emph{informed} by geometry. It is therefore completely equivalent to the second one of the stick-breaking techniques I had the clear pleasure of dealing with, since that one just rested on piece of information which is symmetric with respect to left-right changes.
+Finally, consider choosing by coin-flip which of the two pieces of stick obtained we should go for. This is a \emph{random} choice, not one \emph{informed} by geometry. It is therefore completely equivalent to the second one of the stick-breaking techniques I had the clear pleasure of dealing with, since that one just rested on piece of information which is symmetric with respect to left-right changes. \fix{Another way to see it: only the longest piece can be broken into a triangle, and the coin picks it half of the time. So we get half of the previous result.}
 
 And, therefore
 \begin{equation}
@@ -215,10 +236,10 @@ And, therefore
 
 \section{Problem 15 FC --- The Theater Row}
 
-So we are looking at a group of friend who went to theater
-together. Of course, they bought up an entire row and do not bother about where they sit. A cute, nerdy girl with a brilliant career stem looks at a friend and asks: \lq\lq if we did this random sitting a 1000, no a billion times. What would be the expected value of the number of pairs of women and men sitted next to each other?\rq\rq. Her friend, a good writer which does not dabble in maths looks at her, and says \lq\lq Valentina I love you, but for the love of god, let me just see the show\rq\rq. OK, fine. We will solve it here.
+So we are looking at a group of friends\fix{, 8 men and 7 women,} who went to the theater
+together. Of course, they bought up an entire row and do not bother about where they sit. A cute, nerdy girl with a brilliant career stem looks at a friend and asks: \lq\lq if we did this random sitting a 1000, no a billion times. What would be the expected value of the number of pairs of women and men seated next to each other?\rq\rq. Her friend, a good writer which does not dabble in maths looks at her, and says \lq\lq Valentina I love you, but for the love of god, let me just see the show\rq\rq. OK, fine. We will solve it here.
 
-So, here is a classic case in which if I tried to solve by using combinations I would probably die before coming up with a solution. Nope. The idea is different. Here, we can simply use \textbf{the linearity of expectations}. So let us look at the 15 seats and consider all possible contiguos pairs of sits. How many are there? Well we have exactly $14$ of these. Now we define the random variables
+So, here is a classic case in which if I tried to solve by using combinations I would probably die before coming up with a solution. Nope. The idea is different. Here, we can simply use \textbf{the linearity of expectations}. So let us look at the 15 seats and consider all possible contiguous pairs of seats. How many are there? Well we have exactly $14$ of these. Now we define the random variables
 \begin{equation}
     X_{ij} = \begin{cases} 
         1 & \text{if } (i,j) \text{ correspond to a man-woman or woman-man arrangement,} \\ 
@@ -243,8 +264,16 @@ Hence
 \end{equation}
 Which gives for us a nice 
 \begin{equation}
-    \mathbb{E}[\text{pairs in our case}] = \frac{8}{15}\times14 \approx 7.46\, .
+    \mathbb{E}[\text{pairs in our case}] = \frac{8}{15}\times14 \approx \fix{7.47}\, .
 \end{equation}
+\fix{In general, for $m$ men and $w$ women, this is $2mw/(m+w)$.}
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/fc15_theatre.png}
+    \caption{Valentina counts. The show goes on.}
+    \label{fig:fc15_theatre}
+\end{figure}
+
 In these problems is always helpful to think of the extraction of elements (in these case of seats per person) to happen at the same time rather than sequentially. That one muddies things up. 
 
 \textit{Now, looking at the solutions. Correct!}
@@ -260,7 +289,7 @@ We use again the linearity of expectations. We number the letters (our choice!) 
         0 & ~\text{otherwise}\, ,
     \end{cases}
 \end{equation}
-where $k = 1...5$ for us. Now what is the probability that one letter goes to the right address? It is clearly $1/5$. To convince your brain dear reader, think of doing this 1000 times and create a table of how many times the letter 1 goes to the right address. I mean, obviously this is going to be about 200 as you placed all of them at random. Following this we use again linearity of the expected value to obtain that 1 letter will be going where it should (on average).
+where $k = 1...5$ for us. Now what is the probability that one letter goes to the right address? It is clearly $1/5$. To convince your brain dear reader, think of doing this 1000 times and create a table of how many times the letter 1 goes to the right address. I mean, obviously this is going to be about 200 as you placed all of them at random. Following this we use again linearity of the expected value to obtain that 1 letter will be going where it should (on average). \fix{Note that the $5$ does not matter: with $n$ letters we get $n\times 1/n = 1$ all the same.}
 
 \textit{Now, looking at the solutions. Yup!}
 
@@ -270,16 +299,23 @@ We have N people standing in a line. Probably at the post. Now, we declare that 
 
 What is the expected number of visible people? This is similar to what we discussed in the last two problems. 
 
-The k-th person is visible if it is taller of all the k-1 people in front. Since we assign all these k heights randomly the probability will be 1/k. Defining as before the binary variables we get then that 
+The k-th person is visible if it is taller than all the k-1 people in front. Since we assign all these k heights randomly the probability will be 1/k. Defining as before the binary variables we get then that 
 
 \begin{equation}
     \mathbb{E}[\#~\text{visible people}] = \sum_{k =1 }^N \frac{1}{k} \approx \log N + \gamma\, ,
 \end{equation}
 with $\gamma = 0.577$. 
 
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/ged32_line.png}
+    \caption{Queueing at the post, with some more visible than others.}
+    \label{fig:ged32_line}
+\end{figure}
+
 \textit{Now, looking at the solutions. I am on fire!}
 
-\newpage
+%\newpage
 \section{Problem 34 GED --- Strands of spaghetti}
 
 A very Italian problem. I like it.
@@ -287,65 +323,87 @@ A very Italian problem. I like it.
 So we have a ball with $N$ spaghetti (hoping here we are above 150 grams at least). For some reason --- unknown to an Italian --- we start taking the ends of the spaghetti and tie them together. We keep going in a feast of needs for loops until no ends are left. What is the expected number of loops? 
 
 Here we want to use again the linearity of expectations. But one has to look for a complete table of possibilities first. In this case, what is it? Well, the point is that the final number of loops is the sum of the number of loops obtained at each iteration of this nonsense. But, how many iterations do we have? We have $2N$ ends of spaghetti and each time I eliminate two. We have thus $N$ passages. That is our table. 
-We thus number these passages and define the random variables for $i = 1, ... ,2N$
+We thus number these passages and define the random variables for $i = 1, ... ,\fix{N}$
 \begin{equation}
     X_i = \begin{cases}
         1 & ~\text{made loop at i-th nonsense}\,, \\
         0 & ~\text{otherwise}\, .
     \end{cases}
 \end{equation}
-OK, following our usual attack strategy we need to nail down what is the probability of making a loop at theki-th iteration. Well at the k-th iteration we have $2(N-i+1)$ spaghetti ends left to choose between. We thus have $\binom{2(N-i+1)}{2}$ possible combinations we could pick. Only one for each spaghetto is correct. We thus multiply the inverse of the number of combinations by the number of spaghetti so that we have 
+OK, following our usual attack strategy we need to nail down what is the probability of making a loop at the \fix{$k$}-th iteration. Well at the \fix{$k$}-th iteration we have $2(N-\fix{k}+1)$ spaghetti ends left to choose between. We thus have $\binom{2(N-\fix{k}+1)}{2}$ possible combinations we could pick. Only one for each spaghetto is correct. We thus multiply the inverse of the number of combinations by the number of spaghetti so that we have 
 \begin{equation}
     P_k(\text{loop}) = \frac{1}{2(N-k)+1}\, .
 \end{equation}
-Note that if we had a single spaghetti then $P_i(\text{loop}) = 1$ as it should. And it does also so for each last tie to be done. Good. Therefore we have 
+Note that if we had a single spaghetto then $P_{\fix{1}}(\text{loop}) = 1$ as it should. And it does also so for each last tie to be done. Good. Therefore we have 
 \begin{equation}
     \mathbb{E}[\text{loops}] = \sum_{k=1}^N \frac{1}{2(N-k)+1} = \sum_{m=0}^{N-1} \frac{1}{2m+1}\, .
 \end{equation}
 This is very similar to what we dealt with in the previous problem. But they are not the same thing. Indeed, this is the odd part of the sum of the previous problem. Now consider that for the even part 
 \begin{equation}
-    \sum_{n=1}^{N} \frac{1}{2m} = \frac{1}{2}\sum_{n=1}^{N} \frac{1}{m} = \frac{1}{2}\log N +  \frac{\gamma}{2}\, .
+    \sum_{\fix{m}=1}^{N} \frac{1}{2m} = \frac{1}{2}\sum_{\fix{m}=1}^{N} \frac{1}{m} \mathrel{\fix{\approx}} \frac{1}{2}\log N +  \frac{\gamma}{2}\, .
 \end{equation}
 Great! We can subtract that one to the full one. But here one must be careful. Indeed, we cannot just consider the sum to $N$. This would give the wrong number. No we have to consider the sum to $2N$ of course!Thus 
 \begin{equation}
-    \mathbb{E}[\text{loops}]= \sum_{n=0}^{N-1} \frac{1}{2m+1} = \sum_{n=1}^{2N}\frac{1}{n} - \frac{1}{2}\sum_{k=1}^{N}\frac{1}{k} = \log 2N - \frac{1}{2}\log N + \frac{1}{2}\gamma\, .
+    \mathbb{E}[\text{loops}]= \sum_{\fix{m}=0}^{N-1} \frac{1}{2m+1} = \sum_{n=1}^{2N}\frac{1}{n} - \frac{1}{2}\sum_{k=1}^{N}\frac{1}{k} \mathrel{\fix{\approx}} \log 2N - \frac{1}{2}\log N + \frac{1}{2}\gamma\, .
 \end{equation}
-The number of loops grows as $\log \sqrt{N}$. Very slowly!
+The number of loops grows as $\log \sqrt{N}$. Very slowly! \fix{To be precise it is about $\frac{1}{2}\log N + 0.98$, so with $100$ spaghetti we expect about $3.3$ loops.}
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/ged34_strands.png}
+    \caption{One end, two possible destinies.}
+    \label{fig:ged34_strands}
+\end{figure}
 
 \textit{Now, looking at the solutions. BOOM BABY!}
 
-\newpage
+%\newpage
 \section{Problem NB --- Damn Bears}
 
-So this is a problem which made me laugh. The problem reads: \lq\lq An hunter moves a mile south, and then a mile east. There he spots a bear, gets scared, and runs north another mile reaching his starting points. What color was the bear?\rq\rq 
+So this is a problem which made me laugh. The problem reads: \lq\lq A hunter moves a mile south, and then a mile east. There he spots a bear, gets scared, and runs north another mile reaching his starting point. What color was the bear?\rq\rq 
 
-Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along to meridians...). In particular, we must be at the North Pole. From the South Pole you cannot walk south. Therefore, the bear was white!
+Sounds insane. But it is not. The solution is hidden in that weird bit in which by running a mile up north the hunter is back where he started. How is this possible? The hunter had gone a mile south and then one east! Well it is simple really. With good riddance for a small weird fraction of the total global population, the earth is NOT flat. It is more like a sphere at first order (weird eh!?). Its geometry is not Euclidean, it is a positively curved geometric object (on average, and coarse-graining on big scales). As such, triangles have angles summing to more than $\pi$ and one can do just what the hunter did if at the poles (as to return to the original point after walking along two meridians...). In particular, we must be at the North Pole. From the South Pole you cannot walk south. Therefore, the bear was white!
+
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/nb_bear.png}
+    \caption{South, east, north, and back home. With company.}
+    \label{fig:nb_bear}
+\end{figure}
+
 
 \section{Problem 14 FC --- Collecting Coupons}
 
-A classic. One has to collect $N$ coupons, all different. What is the expected number of boxes one has to buy to get them all. This is kinda of a generalization of what we were discussing above. Not the spaghetti do not worry.
+A classic. One has to collect $N$ coupons, all different. What is the expected number of boxes one has to buy to get them all. This is kind of a generalization of what we were discussing above. Not the spaghetti do not worry.
 
-The reasoning is as follows. The first time I buy a box I get a new coupon. $N-1$ left. The second time I buy a box I have $(N-1)/N$ probabilities of finding a new one, hence I will have to buy, on average, $N/(N-1)$ boxes. Once I am looking for the $k$-th coupon I will need $N/(N-k)$ take. So overall:
+The reasoning is as follows. The first time I buy a box I get a new coupon. $N-1$ left. The second time I buy a box I have $(N-1)/N$ probabilities of finding a new one, hence I will have to buy, on average, $N/(N-1)$ boxes. Once I am looking for the $k$-th coupon I will need \fix{$N/(N-k+1)$ boxes}. So overall:
 \begin{equation}
-    E[n] = N\sum_{m=1}^N \frac{1}{N} \approx N\left[\log N + \gamma\right]\,.
+    E[n] = N\sum_{m=1}^N \fix{\frac{1}{m}} \approx N\left[\log N + \gamma\right]\,.
 \end{equation}
 Hence for $N = 50$ we will need about $225$ boxes in total!
+
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/fc14_coupons.png}
+    \caption{Breakfast is served, for the next five years.}
+    \label{fig:fc14_coupons}
+\end{figure}
+
 
 \textit{Doing quite well! Socratic tutors for the win!}
 
 \section{Problem 35 FC --- The Cliff-Hanger}
 
-A mate is one step to the left to fall off from a cliff. Bad situation if you ask me. I would not want to be there at all. To the right he has literally infinity. They could wonder off into the unknown. This mate will move with probability $p = 2/3$ to the right, and with probability $q = 1/3$ to the left. What is the probability that he ever falls from the cliff starting at the 1 meter point right of the cliff? 
+A mate is one step to the left to fall off from a cliff. Bad situation if you ask me. I would not want to be there at all. To the right he has literally infinity. They could wander off into the unknown. This mate will move with probability $p = 2/3$ to the right, and with probability $q = 1/3$ to the left. What is the probability that he ever falls from the cliff starting at the 1 meter point right of the cliff? 
 
-Here is where one tries to work with a martingale. But which one. Since the walk is on a non-compact domain we cannot just use something like $M = X$. Here, the probabilities are also not equal, which for once helps. Let us write down in general the equation for the variable $f_k$ being the probability of ever falling whilst being at step $k$. We get 
+Here is where one tries to work with a martingale. But which one. \fix{Since the probabilities are not equal, we cannot just use something like $M = X$: on average he drifts to the right, so $X$ is not a martingale.} Let us write down in general the equation for the variable $f_k$ being the probability of ever falling whilst being at step $k$. We get 
 \begin{equation}
     f_k = qf_{k-1} + pf_{k+1} \, .
 \end{equation}
-Now, if write $f_k = qf_k + p f_k $, we can re-arrange the equation as 
+Now, if we write $f_k = qf_k + p f_k $, we can re-arrange the equation as 
 \begin{equation}
     f_{k+1} - f_k = \frac{q}{p}\left(f_{k} - f_{k-1}\right) \, .
 \end{equation}
-The drop in probability goes is proportional to the ratio between the probability of jumping left and right. In our case not that $q/p = 1/2$. Note then that $f_0 = 1$ and that we must have the sum of the drops to sum to it. Noting as $d$ the first drop from $f_0$ to $f_1$, we have 
+\fix{Each drop in probability is the previous one times} the ratio between the probability of jumping left and right. In our case note that $q/p = 1/2$. Note then that $f_0 = 1$\fix{, and that $f_k \rightarrow 0$ far away from the cliff, because he drifts away from it. Hence the drops must sum to $1$.} Noting as $d$ the first drop from $f_0$ to $f_1$, we have 
 \begin{equation}
     \sum_{n=0}^{\infty}\frac{d}{2^n} = 2d = 1 \longrightarrow d = 1/2\,.
 \end{equation}
@@ -353,24 +411,32 @@ Hence we find $f_1 = 1/2$. But this suggests something more. We can indeed write
 \begin{equation}
     f_k = 2^{-k} = \left(\frac{q}{p}\right)^k\, .
 \end{equation}
-Indeed this one is the martingale! In this cases we have $M = (q/p)^X$. Note that it is bounded over the whole domain. We could than write as its initial value is going to be the expected one at the end, 
+Indeed this one is the martingale! In this case we have $M = (q/p)^X$. Note that it is bounded over the whole domain. We could then write as its initial value is going to be the expected one at the end, 
 \begin{equation}
-    \frac{1}{2}=\left(\frac{q}{p}\right)^1 = f_1\left(\frac{q}{p}\right)^0 + f_\infty\left(\frac{q}{p}\right)^\infty = f_1 \, .
+    \frac{1}{2}=\left(\frac{q}{p}\right)^1 = f_1\left(\frac{q}{p}\right)^0 + \fix{(1-f_1)}\left(\frac{q}{p}\right)^\infty = f_1 \, .
 \end{equation}
 Done deal!
+
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/fc35_cliff.png}
+    \caption{One step from the edge.}
+    \label{fig:fc35_cliff}
+\end{figure}
+
 \textit{This was a hard one and took me some working through (as I had to re-derive which one was the right Martingale!). But we are doing alright.}
 
 \section{Problem 37 FC --- Bold Play vs. Cautious Play}
 
-One has $20£$ to their name. Since they did not follow personal finances courses, and they want $40£$ they decide that it is a swell idea to try their luck at the roulette. They like red, and they are going to play on it. Their only question is, should they (A) play all at once or (B) play $1£$ at the time hoping to get there? Note that the probability of winning a single toss is $18/38$ and that winning pays even (you double what you bet). 
+One has \pounds20 to their name. Since they did not follow personal finances courses, and they want \pounds40 they decide that it is a swell idea to try their luck at the roulette. They like red, and they are going to play on it. Their only question is, should they (A) play all at once or (B) play \pounds1 at the time hoping to get there? Note that the probability of winning a single toss is $18/38$ and that winning pays even (you double what you bet). 
 
-Before any calculation we note that the the odds are stacked against the gambler. Hence, clearly, plying them multiple times is going to be worse. But since we are quantitative people and we want numbers. Here we go. 
+Before any calculation we note that the odds are stacked against the gambler. Hence, clearly, playing them multiple times is going to be worse. But since we are quantitative people we want numbers. Here we go. 
 
-For option A we get $P(\text{win}|A) = 18/38 \approx 0.47$. In the either case we can look at the wealth of the individual as a random variable that starts at $X = 20£$, goes up with probability $p= 18/38$ and down with probability $q= 20/38$. It also has two absorbing barriers at $0£$ and $40£$ respectively. We cna use again our martingale of the previous problem. We immediately find
+For option A we get $P(\text{win}|A) = 18/38 \approx 0.47$. In the other case we can look at the wealth of the individual as a random variable that starts at $X = \pounds20$, goes up with probability $p= 18/38$ and down with probability $q= 20/38$. It also has two absorbing barriers at \pounds0 and \pounds40 respectively. We can use again our martingale of the previous problem. We immediately find
 \begin{equation}
     \left(\frac{10}{9}\right)^{20} = \left(\frac{10}{9}\right)^{40}\times P(\text{win}|B) + 1 -P(\text{win}|B) \, .
 \end{equation}
-Solving it gives $P(\text{win}|B) \approx 12\%$. Clearly worse.
+Solving it gives \fix{$P(\text{win}|B) = \frac{1}{(10/9)^{20}+1} \approx 10.8\%$}. Clearly worse.
 \textit{Nice one!}
 
 \section{Problem GB --- Drunk man}
@@ -379,31 +445,38 @@ Same same, but different from the whimsically suicidal mate of the cliff. A drun
 
 How do we approach this? But with a Martingale of course (and to be precise 2 of them)! And in this case, we are looking at its position first, so $M = X$. We thus have 
 $17 = P(X=100)\times100\,.$
-Namely $P(X = 100) = 17/100$. In general $P(X = k)= k/N$. Now we have that the expected number of steps is given by another martingale, i.e., $X^2 - n$, where $n$ is the number of steps! We have as we are working with a bounded domain 
+Namely $P(X = 100) = 17/100$. In general, \fix{starting from $k$, the probability of reaching $N$ first is $k/N$}. Now we have that the expected number of steps is given by another martingale, i.e., $X^2 - n$, where $n$ is the number of steps! We have as we are working with a bounded domain 
 \begin{equation}
-    E[n] = k(N-k) = 83\times 17 = 1411.
+    \fix{k^2 = \frac{k}{N}N^2 - E[n] \quad\Rightarrow\quad} E[n] = k(N-k) = 83\times 17 = 1411.
 \end{equation}
 \textit{Looking at the solutions? Nailed it again!}
 
-\section{Problem GB --- Passing Spaghetti}
+\section{Problem \fix{23 GED} --- Passing Spaghetti}
 
-Here we have another very Italian problem. Not bad. The set up: $N$ people are sitting at round table and an gargantuan spaghettiera filled to the brink with spaghetti is gonna start being passed around from a random position with a $1/2$ probability at each pass to move left or right. Being one of the seated guests (and a hungry one at that) we dare ask: \lq\lq what is the probability that we are the last one to receive some nice spaghetti (con vongole if you were wondering)? And also, what is the average number of passes before everyone will have had some?\rq\rq
+Here we have another very Italian problem. Not bad. The set up: $N$ people are sitting at round table and a gargantuan spaghettiera filled to the brink with spaghetti is gonna start being passed around from a random position with a $1/2$ probability at each pass to move left or right. Being one of the seated guests (and a hungry one at that) we dare ask: \lq\lq what is the probability that we are the last one to receive some nice spaghetti (con vongole if you were wondering)? And also, what is the average number of passes before everyone will have had some?\rq\rq
 
 This set up is related to our recent random walk/martingales problems. Indeed, it is just about the same but now the random walk happens on a compactified real line, i.e., a circle. 
 
-Let us then start with the first question. To solve this imagine the random walk proceeding for a while on the circle. Now, if we were to highlight the seats which already were blessed with the spaghettiera they would make a \emph{continuous} arch, with the spaghettiera being at one of its ends. Note that by symmetry of the random walk considered, the position of either ends with respect to a single realization must be completely random (and uniform) with respect to the whole circle. Therefore if we have $N$ seats we see that \emph{any} seats has the same probability of being the last on visited, namely $P(\text{last~visited}) = 1/(N-1)$ where the $N-1$ comes from the fact that the initial position is by definition not the last one visited. Note that if we had just two seats, then the probability of being the last one (given that we are not the first) comes out to be $1$, and $1/2$ if we have $3$ seats instead. As expected.
+Let us then start with the first question. To solve this imagine the random walk proceeding for a while on the circle. Now, if we were to highlight the seats which already were blessed with the spaghettiera they would make a \emph{continuous} arc, with the spaghettiera being at one of its ends. \fix{Now, look at my seat. Sooner or later the spaghettiera reaches one of my two neighbours for the first time. From there, I am the last one if and only if it gets to my other neighbour before it gets to me. Namely, it has to go all the way around the table ($N-2$ seats) before making the single step towards me. This is again the drunk man on his bridge, one step from one end, so $P(\text{last~visited}) = 1/(N-1)$. And nothing here depends on where I sit! The people right next to the starting seat are as likely to be last as the ones right across the table.} Note that if we had just two seats, then the probability of being the last one (given that we are not the first) comes out to be $1$, and $1/2$ if we have $3$ seats instead. As expected.
 
-Now, what is instead the average number of steps needed for the spaghettiera to go everywhere? Let us go back to the idea of the arch and the two hands. We can \emph{choose coordinates} (and hence imprint zero impact) such that the seat beyond one of the current ends is labeled as the $0$ seat and the one beyond the other end if the $k+1$-th seat, for a $k$ seats-long arch. Without loss of generality we can take of course the spaghettiera being at the the seat labeled $1$. We can then ask what is the average number of steps $n_k$ to reach either end. This is standard and is given by considering the two martingales $M = X$ and $M' = X^2 - m$, with $X$ being the labeled position and $m$ the number of steps taken. So we have, $p_{k+1}^{\text{first}} = 1/(k+1)$, and $n_k = k$. Therefore we have
+Now, what is instead the average number of steps needed for the spaghettiera to go everywhere? Let us go back to the idea of the arc and the two ends. We can \emph{choose coordinates} (and hence imprint zero impact) such that the seat beyond one of the current ends is labeled as the $0$ seat and the one beyond the other end is the $k+1$-th seat, for a $k$ seats-long arc. Without loss of generality we can take of course the spaghettiera being at the seat labeled $1$. We can then ask what is the average number of steps $n_k$ to reach either end. This is standard and is given by considering the two martingales $M = X$ and $M' = X^2 - m$, with $X$ being the labeled position and $m$ the number of steps taken. So we have, $p_{k+1}^{\text{first}} = 1/(k+1)$, and \fix{$1 = \frac{1}{k+1}(k+1)^2 - n_k$, which gives} $n_k = k$. Therefore we have
 \begin{equation}
     E[n] =  \sum_{k=1}^{N-1}n_k = \sum_{k=1}^{N-1} k = \frac{N(N-1)}{2} \, .
 \end{equation}
-To wit, the average number of steps needed grows quadratically in the number of steps. Note that for $N=1$ it gives $0$ as expected, whilst for $N =2$ it returns $1$ as it should.
+To wit, the average number of steps needed grows quadratically in the number of \fix{seats}. Note that for $N=1$ it gives $0$ as expected, whilst for $N =2$ it returns $1$ as it should.
+
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/gb_table.png}
+    \caption{Spaghetti con vongole, coming your way. Or not.}
+    \label{fig:gb_table}
+\end{figure}
 
 \textit{Looking at the solutions? Master of all worlds mate. I did alright, also checking the limit cases.}
 
 \section{Problem GB --- Coin triplets A}
 
-One slick person looks at us dead in the eyes, and asks a very profound questions: \lq\lq on average, how many tosses of a fair coin does it take until HHH appears? And until THH?\rq\rq
+One slick person looks at us dead in the eyes, and asks a very profound question: \lq\lq on average, how many tosses of a fair coin does it take until HHH appears? And until THH?\rq\rq
 
 To look at this let us build up a chain of states. In the first case the chain looks like
 \begin{equation}
@@ -427,7 +500,7 @@ TH \arrow[l, bend left=40, "1/2"]
 \end{tikzcd}
 \end{equation}
 
-Given the transitions probabilities we can write down the expected number of tosses for each state. In the first case we get 
+Given the transition probabilities we can write down the expected number of tosses for each state. In the first case we get 
 \begin{align}
     &E_\varnothing = 1  + \frac{1}{2}E_H + \frac{1}{2}E_\varnothing\,, \\
     &E_H = 1 + \frac{1}{2}E_{HH} +  \frac{1}{2}E_\varnothing\, ,\\
@@ -439,42 +512,58 @@ For THH we instead get
     &E_T = 1 + \frac{1}{2}E_{TH} +  \frac{1}{2}E_T\, ,\\
     & E_{TH} = 1 +\frac{1}{2}E_T\, .
 \end{align}
-Solving these equations for the expected number of tosses before the first toss is done, namely $E_\varnothing $ gives $14$ and $8$ tosses for HHH and THH, respectively. As expecte, we will have to wait more tosses for the HHH combination than for the THH one.
+Solving these equations \fix{gives $E_{HH} = 8$, $E_H = 12$ and $E_\varnothing = 14$ for HHH, and $E_{TH} = 4$, $E_T = 6$ and $E_\varnothing = 8$ for THH. So before the first toss we expect} $14$ and $8$ tosses for HHH and THH, respectively. As expected, we will have to wait more tosses for the HHH combination than for the THH one. \fix{The reason is in the chains: whilst building HHH a T sends us back to the very start, whilst for THH a T is never a disaster, as it is already the first letter we need.}
 
 \textit{Looking at the solutions? I got this one.}
 
 \section{Problem GB --- Poker Hands}
 
-Here we do a bit of geology. We make lists of stuff (jokes aside geology is quite cool!). S, essentially, the point is that we have been dealt a hand, and we are tasked with finding out how likely or not that hand is. In particular, what if we are dealt: 
+Here we do a bit of geology. We make lists of stuff (jokes aside geology is quite cool!). So, essentially, the point is that we have been dealt a hand, and we are tasked with finding out how likely or not that hand is. In particular, what if we are dealt: 
 \begin{enumerate}
     \item a full house, i.e., three cards of one rank and two of another, like K K K 7 7;
     \item two pairs, namely, two of one rank, two of another, and a fifth card of a third rank, like K K 7 7 2;
     \item three of a kind, that is, exactly three of one rank, plus two cards of two other, different ranks, like K K K 7 2;
     \item four of a kind?
 \end{enumerate}
-This one gets solved by looking into choices and being careful in enumerating them, especially when some symmetry is present (this is crucial!). Note that the number hands are in total $C(52, 5)$. We then have as possible number of hands corresponding to the requests: 
+This one gets solved by looking into choices and being careful in enumerating them, especially when some symmetry is present (this is crucial!). Note that the number of hands is in total $C(52, 5) = \fix{2598960}$. We then have as possible number of hands corresponding to the requests: 
 \begin{enumerate}
-    \item $13\times C(4,3) \times 12 \times C(4,2) = 3744$ for a full house, where we had to pick the rank of the three cards and their respective suites, and similarly for the two same rank cards;
-    \item $C(13,2)\times C(4,2)^2 \times 11 \times C(4,1) = 123552$ for two pairs, where we had to pick the two ranks of the pairs, their suites and the rank and suite of the stand-alone card;
-    \item $13\times C(4,3) \times C(12,2) \times C(4,1)^2 = 54912$ for three of a kind, where we had to pick the rank and suites of the three of a kind cards, then the ranks and suites of the two single cards;
-    \item $13\times 12 \times C(4,1) = 624$ for four of a kind, where we had to pick the rank of the four cards, and then the rank and suite of the single card.
+    \item $13\times C(4,3) \times 12 \times C(4,2) = 3744$ for a full house, where we had to pick the rank of the three cards and their respective suits, and similarly for the two same rank cards;
+    \item $C(13,2)\times C(4,2)^2 \times 11 \times C(4,1) = 123552$ for two pairs, where we had to pick the two ranks of the pairs, their suits and the rank and suit of the stand-alone card;
+    \item $13\times C(4,3) \times C(12,2) \times C(4,1)^2 = 54912$ for three of a kind, where we had to pick the rank and suits of the three of a kind cards, then the ranks and suits of the two single cards;
+    \item $13\times 12 \times C(4,1) = 624$ for four of a kind, where we had to pick the rank of the four cards, and then the rank and suit of the single card.
 \end{enumerate}
+\fix{The symmetry to be careful about: in a full house the two ranks play different roles (K K K 7 7 is not 7 7 7 K K), hence $13\times12$. In two pairs swapping them gives back the same hand, hence $C(13,2)$.}
 These give us the probabilities 
 \begin{align}
 &P(\text{FH})  \approx 0.14\%\,,\quad 
 P(\text{TP})  \approx 4.75\%\,, \quad
 P(\text{TK})  \approx 2.11\%\,,\quad
-P(\text{FK})  \approx 0.02\%\,.
+P(\text{FK})  \approx \fix{0.024\%}\,.
 \end{align}
+
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/gb_poker.png}
+    \caption{The four suspects.}
+    \label{fig:gb_poker}
+\end{figure}
+
 \textit{Now looking at the solutions? I had to be careful with symmetries. I had a couple of stupid slips. But lesson learned!}
 
 \section{Problem 41 GED — Letters in envelopes}
 
-For some reasons --- beyond my current understanding --- $N$ love letters are randomly put in $N$ envelops (some men just want to watch the world burn). Now, we dare to ask: what is the probability that \emph{none} go to their rightful destination?
+For some reason --- beyond my current understanding --- $N$ love letters are randomly put in $N$ envelopes (some men just want to watch the world burn, see Fig.~\ref{fig:ged41_letters}). Now, we dare to ask: what is the probability that \emph{none} go to their rightful destination?
 
-To solve this we will consider to approaches. The first one is based on the classic \emph{inclusion-exclusion} principle. To wit, given a collection of events $\{A_i\}_{i=1...N}$ we have 
+\begin{figure}[htb!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Plots/ged41_letters.png}
+    \caption{Every letter to the wrong lover.}
+    \label{fig:ged41_letters}
+\end{figure}
+
+To solve this we will consider two approaches. The first one is based on the classic \emph{inclusion-exclusion} principle. To wit, given a collection of events $\{A_i\}_{i=1...N}$ we have 
 \begin{equation}
-    P\left(\bigcup_{n=1}^{N} A_n\right) = \sum_{i =1}^N P\left(A_i\right) - \sum_{i<j =1}^N P\left(A_i \cup A_j\right) + \sum_{i<j<k =1}^N P\left(A_i \cup A_j \cup A_k\right) + ...
+    P\left(\bigcup_{n=1}^{N} A_n\right) = \sum_{i =1}^N P\left(A_i\right) - \sum_{i<j =1}^N P\left(A_i \mathbin{\fix{\cap}} A_j\right) + \sum_{i<j<k =1}^N P\left(A_i \mathbin{\fix{\cap}} A_j \mathbin{\fix{\cap}} A_k\right) \mathbin{\fix{-}} ...
 \end{equation}
 In our case we consider $A_i := \{i\text{-th letter is sent correctly}\}$. So, what is the probability that a specific single letter is sent correctly? Well fixing a letter, we are left with $(N-1)!$ ways to choose the destination of the other letters. In total we have $N!$ ways. So we see that $P(A_i) = 1/N$. Of course, we have $N$ letters, so that the contribution from the first term in the inclusion-exclusion formula will sum to one. Then let us consider the case for two letters. Here, we will have $(N-2)!$ to arrange the non-chosen ones, and $C(N,2)$ to pick our two cute letters. Overall, the second contribution is $1/2!$. With $n$ letter picked, we have  $(N-n)!$ ways to arrange the left-over letters and $C(N,n)$ to pick the chosen ones, getting an overall contribution of $1/n!$. Assembling our results we obtain
 \begin{equation}
@@ -484,9 +573,9 @@ Therefore
 \begin{equation}
     P(\text{none}) = 1 -P\left(\bigcup_{n=1}^{N} A_n\right) = \sum_{n =0}^N \frac{(-1)^{n}}{n!}\, .
 \end{equation}
-But that is just the expansion of $e^{-1}$ to the $N$-th order. Consider then that the probability should tend to $1/e \approx 36.7\%$. For example, with $N =50$ we are looking at difference below the level of $10^{-41}$. 
+But that is just the expansion of $e^{-1}$ to the $N$-th order. Consider then that the probability should tend to $1/e \approx \fix{36.8\%}$. For example, with $N =50$ we are looking at a difference below the level of $\fix{10^{-66}}$. 
 
-A separate approach is instead to determine a recursion relationship between the ways $n$ letters can be wrong ($D_n$). Then one could count up to the number requested, maybe implement a DP approach. How do we do this? Well, it is clear that for $n =1$, we have $D_1 = 0$ (note that $n =0$ is not defined). Then for $n =2$ the only possibility is a swap so we obtain $D_2 = 1$. What about for $n =3$? In this case, it is clear that the only way all letters are wrong is if we have a cyclic permutation of their intended addresses. To wit, something like from A-B-C to C-A-B or B-C-A. We have in total $D_3 = 2$. How do we get something good out of this? We build it up slowly. So, let suppose to choose a letter (A) and send it to another fixed location (let us say B). Now, if A has swapped with B, the other $n-2$ letters will have $D_{n-2}$ ways to be wrong. If that is not the case, we assign as the \lq\lq right place\rq\rq to B the position A and we have now reduced the system to having $D_{n-1}$ ways to be wrong. Finally, note that the destination of the letter can be chosen in $n-1$ ways. Overall, we have then the relation
+A separate approach is instead to determine a recursion relationship between the ways $n$ letters can be wrong ($D_n$). Then one could count up to the number requested, maybe implement a DP approach. How do we do this? Well, it is clear that for $n =1$, we have $D_1 = 0$ \fix{(and we set $D_0 = 1$: there is one way to arrange nothing, and nothing in it is wrong)}. Then for $n =2$ the only possibility is a swap so we obtain $D_2 = 1$. What about for $n =3$? In this case, it is clear that the only way all letters are wrong is if we have a cyclic permutation of their intended addresses. To wit, something like from A-B-C to C-A-B or B-C-A. We have in total $D_3 = 2$. How do we get something good out of this? We build it up slowly. So, let us choose a letter (A) and send it to another fixed location (let us say B). Now, if A has swapped with B, the other $n-2$ letters will have $D_{n-2}$ ways to be wrong. If that is not the case, we assign as the \lq\lq right place\rq\rq to B the position A and we have now reduced the system to having $D_{n-1}$ ways to be wrong. Finally, note that the destination of the letter can be chosen in $n-1$ ways. Overall, we have then the relation
 \begin{equation}
     D_n = (n-1)\left[D_{n-1} + D_{n-2}\right]\, .
 \end{equation}
@@ -498,7 +587,7 @@ Note that since the labeling is my choice, accounting for the choice of destinat
 
 Same same, really. The question is \lq\lq given 5 cover letters, one for each of 5 firms, and 5 envelopes addressed to those firms, with a child putting the letters into the envelopes at random, one per envelope, what's the probability that every letter goes to the wrong firm?\rq\rq
 
-Well, we can apply the formulas we have just derived for $N = 5$. We will get $P(\text{none}|5) = 11/30$.
+Well, we can apply the formulas we have just derived for $N = 5$. We will get $P(\text{none}|5) = \fix{44/120} = 11/30$.
 
 \textit{Looking at the solutions. Yup, correct.}
 
@@ -508,8 +597,9 @@ Again, either $N$ letters randomly shuffled or two decks laid bare in front of e
 
 The probability is just going to be given by counting. In particular we have 
 \begin{equation}
-    P(r\,\text{matches}) = \frac{1}{N!}C(N,r)D_{N-r}\, .
+    P(r\,\text{matches}) = \frac{1}{N!}C(N,r)D_{N-r} \mathrel{\fix{=}} \fix{\frac{1}{r!}\sum_{k=0}^{N-r}\frac{(-1)^k}{k!}}\, .
 \end{equation}
+\fix{For large $N$ this tends to $e^{-1}/r!$. Also, exactly $N-1$ matches are impossible ($D_1 = 0$): if all the others are right, so is the last one.}
 
 \textit{Looking at the solutions. Yes, correct.}
 
@@ -519,7 +609,7 @@ Again, almost the same. These people love this kind of things I swear. We now co
 
 In this case, we want instead $1 - P(\text{none})$. We obviously get
 \begin{equation}
-    \lim_{N\rightarrow\infty}P(\text{at least one}|N) = 1 - \frac{1}{e} \approx 63.3\%\, .
+    \lim_{N\rightarrow\infty}P(\text{at least one}|N) = 1 - \frac{1}{e} \approx \fix{63.2\%}\, .
 \end{equation}
 Here a comment. Note that the way we wrote this same probability before was via the union of the events $A_i := \{i\text{-th key is given correctly}\}$. Are the two the same? Well yes! The union is not the overlaps of the events, it also contains in a sense the \lq\lq or\rq\rq statement.
 
@@ -527,9 +617,13 @@ Here a comment. Note that the way we wrote this same probability before was via 
 
 In how many ways can $2n$ people be split into n pairs, where only who is with whom matters? 
 
-We can do this two ways. We can choose parteners once at the time. For the first one we will have $(2n-1)$ people, for the second couple we will have to pick a partner between $(2n-3)$ and so on. Overall we will get $(2n-1)!!$ ways! Note that the choice of the unpaired person does not matter here, everyone will have to be paired anyway, it is a random choice based on \lq\lq you are the first I look at, not I will or not look at you\rq\rq.
+We can do this two ways. We can choose partners one at a time. For the first one we will have $(2n-1)$ people, for the second couple we will have to pick a partner between $(2n-3)$ and so on. Overall we will get $(2n-1)!!$ ways! Note that the choice of the unpaired person does not matter here, everyone will have to be paired anyway, it is a random choice based on \lq\lq you are the first I look at, not I will or not look at you\rq\rq.
 
-Alternatively, we can consider counting. In how many ways can we get these people sorted in pairs? We can line them up in $2n!$ ways creating every two people a pair. Then we have to account for the shuffling within the pair so divide by $2^n$ and finally consider that shuffling the pairs would be ok and divide by $n!$ again. 
+Alternatively, we can consider counting. In how many ways can we get these people sorted in pairs? We can line them up in $\fix{(2n)!}$ ways creating every two people a pair. Then we have to account for the shuffling within the pair so divide by $2^n$ and finally consider that shuffling the pairs would be ok and divide by $n!$ again. \fix{Of course, the two agree:}
+\begin{equation}
+    \fix{\frac{(2n)!}{2^n\, n!} = (2n-1)!!\, .}
+\end{equation}
+\fix{With $6$ people we get $15$ in both ways.}
 
 Good game. 
 
